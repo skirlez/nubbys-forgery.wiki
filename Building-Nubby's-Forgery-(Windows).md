@@ -1,4 +1,4 @@
-This page contains instructions for building Nubby's Forgery and on how to merge it with Nubby's Number Factory (Windows).
+This page contains instructions for building Nubby's Forgery and on how to merge it with Nubby's Number Factory on Windows.
 
 All `.bat` scripts mentioned are in the `projectscripts` folder.
 
