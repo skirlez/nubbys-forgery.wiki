@@ -2,9 +2,9 @@ This page contains instructions for building Nubby's Forgery and on how to merge
 
 All `.sh` scripts mentioned are in the `projectscripts` folder.
 
-All `.csx` scripts mentioned are in the `projectscripts/csx` folder.
-
 The `.sh` scripts may be moved (as long as `.variables.sh` is present with them)
+
+Do not move `merger.csx`, it will not work.
 
 ## Setup
 
