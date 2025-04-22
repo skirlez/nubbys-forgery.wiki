@@ -8,7 +8,7 @@ The `.sh` scripts may be moved (as long as `.variables.sh` is present with them)
 
 ## Setup
 
-Nubby's Forgery targets [UndertaleModTool/UndertaleModCli v0.7.0.0](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.7.0.0).
+Nubby's Forgery targets [UndertaleModCli v0.7.0.0](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.7.0.0).
 
 An Ubuntu build of GameMaker 2023.8.2.108 does seem to exist and function! The button for it on the release notes page is just missing, for some mysterious reason. Obtain it by changing the extension in macOS release link to `.deb` (or click [here](https://gms.yoyogames.com/GameMaker-2023.8.2.108.deb)). 
 
