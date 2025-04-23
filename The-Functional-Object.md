@@ -21,6 +21,23 @@ on_room_end
 on_async_image_loaded
 on_async_http
 ```
+
+## Usage notes
+1. In the functions you pass in, `self` will refer to the functional object instance. You can use that variable to access its variables.
+2. If you're not drawing anything, consider setting the object's `visible` variable to false. It will save a few useless checks.
+3. Make sure to pass in a `name` variable in `var_struct` as well. This name will be logged in case the object errors.
+4. You are allowed to initialize or change these functions post-creation, but be wary!
+doing this, for example:
+```
+local inst = instance_create_depth(0, 0, 0, obj_functional_object)
+inst.on_create = fun {
+-- code
+}
+inst.name = "my cool object"
+```
+Will cause `on_create` to not get executed, because the Create event already happens by the time you set it.
+It will also cause the name to get ignored, as the modloader expects that variable to be initialized when Create is ran.
+
 ## Example use
 ```
 var inst = instance_create_depth(0, 0, 0, obj_functional_object, {
@@ -34,23 +51,4 @@ var inst = instance_create_depth(0, 0, 0, obj_functional_object, {
 	-- not using any draw events
 	visible : false,
 })
-
 ```
-
-
-## Usage notes
-1. If you're not drawing anything, consider setting the object's `visible` variable to false. It will save a few useless checks.
-2. Make sure to pass in a `name` variable in `var_struct` as well. This name will be logged in case the object errors.
-
-3. You are allowed to initialize or change these functions post-creation, but be wary!
-doing this, for example:
-```
-local inst = instance_create_depth(0, 0, 0, obj_functional_object)
-inst.on_create = fun {
--- code
-}
-inst.name = "my cool object"
-```
-Will cause `on_create` to not get executed, because the Create event already happens by the time you set it.
-It will also cause the name to get ignored, as the modloader expects that variable to be initialized when Create is ran.
-
