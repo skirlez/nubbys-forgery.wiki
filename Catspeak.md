@@ -5,12 +5,12 @@ This page goes over implementation details specific to the modloader. For a lang
 
 ## Execution Contexts
 While you're executing code in Catspeak, there is an **execution context** you must pay attention to, like in GML.
-If you write code like
+If you write code like this in your file:
 ```
 thing = 5
 ```
-in your file, that variable will be saved to the file's **global struct**.
-if you instead write code like
+That variable will be saved to the file's **global struct**.
+if you instead write code like this in your file:
 ```
 self.thing = 5
 ```
