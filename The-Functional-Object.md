@@ -27,7 +27,7 @@ on_async_http
 1. If you're not drawing anything, consider setting the object's `visible` variable to false. It will save a few useless checks.
 2. Make sure to pass in a `name` variable in `var_struct` as well. This name will be logged in case the object errors.
 
-3. You are allowed to initialize change these functions post-create, but be wary!
+3. You are allowed to initialize or change these functions post-creation, but be wary!
 doing this, for example:
 ```
 local inst = instance_create_depth(0, 0, 0, obj_functional_object)
