@@ -1,4 +1,3 @@
-# The Functional Object
 The modloader provides `obj_functional_object` in case you need to program your own object.
 
 You create the object using either `instance_create_depth` or `instance_create_layer`. In the optional `var_struct` parameter, you can pass in functions that correspond to object events.
