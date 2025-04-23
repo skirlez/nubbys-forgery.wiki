@@ -14,7 +14,7 @@ if you instead write code like this in your file:
 ```
 self.thing = 5
 ```
-That variable will be saved to `self`'s variables, whatever it might point to.
+That variable will be saved to `self`'s variables, whatever `self` might refer to.
 
 Below is a short table, detailing what `self` is for each situation.
 
