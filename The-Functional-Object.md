@@ -40,8 +40,8 @@ It will also cause the name to get ignored, as the modloader expects that variab
 
 ## Example use
 ```
-var inst = instance_create_depth(0, 0, 0, obj_functional_object, {
-	name : "my cool object"
+local inst = instance_create_depth(0, 0, 0, obj_functional_object, {
+	name : "my cool object",
 	on_create : fun {
 	-- code can go here
 	},
