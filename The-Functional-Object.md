@@ -21,6 +21,22 @@ on_room_end
 on_async_image_loaded
 on_async_http
 ```
+## Example use
+```
+var inst = instance_create_depth(0, 0, 0, obj_functional_object, {
+	name : "my cool object"
+	on_create : fun {
+	-- code can go here
+	},
+	on_step : fun {
+	-- code can go here
+	},
+	-- not using any draw events
+	visible : false,
+})
+
+```
+
 
 ## Usage notes
 1. If you're not drawing anything, consider setting the object's `visible` variable to false. It will save a few useless checks.
