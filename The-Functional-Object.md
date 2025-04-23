@@ -29,7 +29,7 @@ on_async_http
 4. You are allowed to initialize or change these functions post-creation, but be wary!
 doing this, for example:
 ```
-local inst = instance_create_depth(0, 0, 0, obj_functional_object)
+let inst = instance_create_depth(0, 0, 0, obj_functional_object)
 inst.on_create = fun {
 -- code
 }
@@ -40,7 +40,7 @@ It will also cause the name to get ignored, as the modloader expects that variab
 
 ## Example use
 ```
-local inst = instance_create_depth(0, 0, 0, obj_functional_object, {
+let inst = instance_create_depth(0, 0, 0, obj_functional_object, {
 	name : "my cool object",
 	on_create : fun {
 	-- code can go here
