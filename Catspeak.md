@@ -8,6 +8,7 @@ The modloader provides you with several functions to execute any code files belo
 
 
 `get_code_file(path)`
+
 Gets the code file at `path` that belongs to this mod.
 This is a **relative path**, meaning it starts from the mod folder.
 ```
@@ -18,7 +19,7 @@ file()
 ```
 
 But say you want to access a **function** defined inside your code file. You need to access the file's global struct after it runs.
-This can be done like so:
+This can be done like so, with Catspeak's own `catspeak_globals` function:
 ```
 -- Get the file
 file = get_code_file("items/items.meow")
