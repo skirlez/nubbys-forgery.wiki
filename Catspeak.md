@@ -15,8 +15,7 @@ my_function = fun {
 ```
 We'll be using it as an example here.
 
-`get_code_file(path)`
-Gets the code file at `path` that belongs to this mod.
+`get_code_file(path)` gets the code file at `path` that belongs to this mod.
 This is a **relative path**, meaning it starts from the mod folder.
 ```lua
 -- Get the file
@@ -51,7 +50,17 @@ file_globals = get_code_file_globals("folder/code.meow")
 file_globals.my_function() -- logs "This is my function!"
 ```
 
-To quickly just execute a file, you may use `execute_mod_code_file(path)`
+
+There are legitimate cases where you really want to run a method from a file just once.
+For that, you can use `run_code_file_and_get_globals(path)`, which both runs the file and will get its globals.
+You can technically use it on a file that's already been ran, but it would be redundant, so I recommend only using it on files
+you run once.
+```lua
+file_globals = run_code_file_and_get_globals("folder/code.meow") -- logs "Hello World!"
+file_globals.my_function() -- logs "This is my function!"
+
+```
+In contrast, sometimes you just want to execute a file, and for that you may use `execute_mod_code_file(path)`
 ```lua
 -- Get and run code file
 execute_mod_code_file("folder/code.meow") -- logs "Hello World!"
