@@ -57,7 +57,7 @@ To quickly just execute a file, you may use `execute_mod_code_file(path)`
 execute_mod_code_file("folder/code.meow") -- logs "Hello World!"
 ```
 
-A note on performance:
+### A note on performance
 When you get a file using any of these functions, it is compiled in real-time **once**, and then cached. Any retrieval after that retrieves that does not read the file from disk.
 
 Additionally, you may set `compile_all_code_on_load` to `true` in your `mod.json`. This will cause all files to compile when the mod is loaded, so none of those functions will ever read from disk. It will also prevent your mod from loading if any of your files fail to compile.
