@@ -23,7 +23,6 @@ file = get_code_file("folder/code.meow")
 -- Run it
 file() -- logs "Hello World!"
 ```
-
 But say you want to access a **function** defined inside your code file. You need to access the file's global struct after it runs.
 This can be done like so, with Catspeak's own `catspeak_globals` function:
 ```lua
@@ -36,11 +35,18 @@ file_globals = catspeak_globals(file)
 -- Call our function from the globals
 file_globals.my_function() -- logs "This is my function!"
 ```
-Or, you can use `get_code_file_globals(path)`, which returns the globals right away.
+
+You have to run the file before calling the function because the functions are not defined up to that point.
+It is only when you run the file, and the line `my_function = fun {` is reached, that the function exists.
+You can think of running a code file as **initializing** it, which is the term that will be used to describe this action
+from now on.
+
+
+Yu can use `get_code_file_globals(path)`, which returns the globals of a file right away.
 ```lua
 -- Get the file
 file = get_code_file("folder/code.meow")
--- Run it so the functions get defined. This MUST happen at some point before running the code below, or you'll get an error.
+-- Initialize the file so the functions get defined. This MUST happen at some point before running the code below, or you'll get an error.
 file() -- logs "Hello World!"
 
 -- Anywhere else in the mod
@@ -56,7 +62,7 @@ For that, you can use `run_code_file_and_get_globals(path)`, which both runs the
 You can technically use it on a file that's already been ran, but it would be redundant, so I recommend only using it on files
 you run once.
 ```lua
-file_globals = run_code_file_and_get_globals("folder/code.meow") -- logs "Hello World!"
+file_globals = init_code_file_and_get_globals("folder/code.meow") -- logs "Hello World!"
 file_globals.my_function() -- logs "This is my function!"
 
 ```
