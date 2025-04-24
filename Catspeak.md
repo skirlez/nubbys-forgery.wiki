@@ -7,7 +7,7 @@ This page goes over implementation details specific to the modloader. For a lang
 The modloader provides you with several functions to execute any code files belonging to your mod.
 
 Let's say we have this file, at `folder/code.meow`:
-```
+```lua
 log_info("Hello World!")
 my_function = fun {
     log_info("This is my function!")
@@ -18,7 +18,7 @@ We'll be using it as an example here.
 `get_code_file(path)`
 Gets the code file at `path` that belongs to this mod.
 This is a **relative path**, meaning it starts from the mod folder.
-```
+```lua
 -- Get the file
 file = get_code_file("folder/code.meow")
 -- Run it
@@ -27,7 +27,7 @@ file() -- logs "Hello World!"
 
 But say you want to access a **function** defined inside your code file. You need to access the file's global struct after it runs.
 This can be done like so, with Catspeak's own `catspeak_globals` function:
-```
+```lua
 -- Get the file
 file = get_code_file("folder/code.meow")
 -- Run it so the functions get defined, if you haven't ran it before
@@ -38,7 +38,7 @@ file_globals = catspeak_globals(file)
 file_globals.my_function() -- logs "This is my function!"
 ```
 Or, you can use `get_code_file_globals(path)`, which returns the globals right away.
-```
+```lua
 -- Get the file
 file = get_code_file("folder/code.meow")
 -- Run it so the functions get defined. This MUST happen at some point before running the code below, or you'll get an error.
@@ -52,7 +52,7 @@ file_globals.my_function() -- logs "This is my function!"
 ```
 
 To quickly just execute a file, you may use `execute_mod_code_file(path)`
-```
+```lua
 -- Get and run code file
 execute_mod_code_file("folder/code.meow") -- logs "Hello World!"
 ```
