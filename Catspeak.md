@@ -58,7 +58,7 @@ file_globals.my_function() -- logs "This is my function!"
 
 
 There are legitimate cases where you really want to run a method from a file just once.
-For that, you can use `run_code_file_and_get_globals(path)`, which both runs the file and will get its globals.
+For that, you can use `init_code_file_and_get_globals(path)`, which both initializes the file and will get its globals.
 You can technically use it on a file that's already been ran, but it would be redundant, so I recommend only using it on files
 you run once.
 ```lua
