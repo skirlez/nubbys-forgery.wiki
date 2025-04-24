@@ -3,3 +3,53 @@ Mods include [Catspeak](https://github.com/katsaii/catspeak-lang) files. Catspea
 The modloader reads the Catspeak files that mods have, and executes them. If you know how to use GML, then Catspeak is very similar. 
 This page goes over implementation details specific to the modloader. For a language overview see this page: https://www.katsaii.com/catspeak-lang/3.2.0/lan-overview.html
 
+## Code execution functions
+The modloader provides you with several functions to execute any code files belonging to your mod:
+
+
+`get_code_file(path)`
+Gets the code file at `path` that belongs to this mod.
+This is a **relative path**, meaning it starts from the mod folder.
+```
+-- Get the file
+file = get_code_file("items/items.meow")
+-- Run it
+file()
+```
+
+But say you want to access a **function** defined inside your code file. You need to access the file's global struct after it runs.
+This can be done like so:
+```
+-- Get the file
+file = get_code_file("items/items.meow")
+-- Run it so the functions get defined, if you haven't ran it before
+file()
+-- Get file globals
+file_globals = catspeak_globals(file)
+-- Call our function from the globals
+file_globals.my_function()
+```
+Or, you can use `get_code_file_globals(path)`, which returns the globals right away.
+```
+-- Get the file
+file = get_code_file("items/items.meow")
+-- Run it so the functions get defined. This MUST happen at some point before running the code below, or you'll get an error.
+file()
+
+-- Anywhere else in the mod
+-- Get file globals
+file_globals = get_code_file_globals("items/items.meow")
+-- Call our function from the globals
+file_globals.my_function()
+```
+
+To quickly just execute a file, you may use `execute_mod_code_file(path)`
+```
+-- Get and run code file
+execute_mod_code_file("items/items.meow").
+```
+
+A note on performance:
+When you get a file using any of these functions, it is compiled in real-time **once**, and then cached. Any retrieval after that retrieves that does not read the file from disk.
+
+Additionally, you may set `compile_all_code_on_load` to `true` in your `mod.json`. This will cause all files to compile when the mod is loaded, so none of those functions will ever read from disk. It will also prevent your mod from loading if any of your files fail to compile.
