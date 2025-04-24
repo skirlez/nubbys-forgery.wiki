@@ -6,7 +6,7 @@ This page goes over implementation details specific to the modloader. For a lang
 ## Code execution functions
 The modloader provides you with several functions to execute any code files belonging to your mod.
 
-Let's say we have this file, at `folder/code.meow`:
+Let's say we have this file, at `(your mod's folder)/folder/code.meow`:
 ```lua
 log_info("Hello World!")
 my_function = fun {
