@@ -84,3 +84,8 @@ on_step - function
 -- Runs when triggered
 on_trigger - function
 ```
+If they don't, the modloader will warn about it and not register the item. See the example mod's 
+[example_item.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/example_item.meow) 
+for how it creates the struct, and 
+[items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/items.meow) 
+for how it registers the struct.
