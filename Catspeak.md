@@ -13,7 +13,7 @@ Here's a table with reasons as to why:
 
 **Important!** Global built-in variables, such as `room`, `async_load`, `view_camera`, etc. Can be obtained by adding `_get()` to the end of their name. So to get the current room, you'd call `room_get()` for example.
 
-## Code execution functions
+## Executing your own code files
 The modloader provides you with several functions to execute any code files belonging to your mod.
 
 Let's say we have this file, at `(your mod's folder)/folder/code.meow`:
