@@ -4,7 +4,6 @@ The modloader provides several functions for registering assets.
 - `mod_get_path(path)`
 
 This function allows you to transform a **relative path** starting from your mod's root directory.
-
 (For example: `"sprites/sprite.png"`) into the full path on your computer. Some GameMaker functions want this path, and they will not understand the relative path.
 
 
