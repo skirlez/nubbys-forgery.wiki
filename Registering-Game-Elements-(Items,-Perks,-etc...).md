@@ -89,3 +89,9 @@ If the struct is missing one of these, or if one of these has the wrong type, th
 for how it creates a struct, and 
 [items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/items.meow) 
 for how it registers the structs.
+
+- register_all_mod_items(path)
+
+Attempts to register all items in the **relative path** `path` (relative to the mod's root directory).
+It will do so by trying to run every code file's `construct()` function in that directory.
+If the file doesn't have one, it will log an error and skip to the next item. Item IDs are inferred from the code files' filenames.
