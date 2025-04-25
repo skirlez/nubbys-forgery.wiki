@@ -55,13 +55,32 @@ effect_id - string
 
 -- Do not set it to 3.
 pool - number
-offset_price : 0,
-upgrade_item_id : "",
-odds_weight_early : 0,
-odds_weight_mid : 0,
-odds_weight_end : 0,
-on_create : global.empty_method,
-on_round_init : global.empty_method,
-on_step : global.empty_method,
-on_trigger : global.empty_method,
+
+-- Price added to the item's base rarity price (can be negative)
+-- Base rarity prices:
+-- Common - 5
+-- Rare, Ultra-Rare - 10
+offset_price - number
+
+-- Upgrade's item ID
+upgrade_item_id - string
+
+-- Odds that affect the item's chance of appearing in early, mid, and endgame.
+-- 5, 5, 5 is the default.
+odds_weight_early - number
+odds_weight_mid - number
+odds_weight_end - number
+
+-- Event functions
+-- These functions are going to be called by the modloader!
+-- In all event functions, self is the instance of the item running this code
+
+-- Runs when the item is created
+on_create - function
+-- Runs when a round is initialized (before Nubby is launched)
+on_round_init - function
+-- Runs once per frame (for every item that exists)
+on_step - function
+-- Runs when triggered
+on_trigger - function
 ```
