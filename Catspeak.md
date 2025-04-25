@@ -11,7 +11,7 @@ Here's a table with reasons as to why:
 |`keyboard_key_press`, `keyboard_key_release`|High malicious potential, as these press keys out of the game too|
 |`get_open_filename`, `get_save_filename`, `get_open_filename_ext`, `get_save_filename_ext`|These functions can bypass the save/load sandbox|
 
-**Important!** Global built-in variables, such as `room`, `async_load`, `view_camera`, etc. Can be obtained by adding _get() to the end of their name. So to get the current room, you'd call `room_get()` for example.
+**Important!** Global built-in variables, such as `room`, `async_load`, `view_camera`, etc. Can be obtained by adding `_get()` to the end of their name. So to get the current room, you'd call `room_get()` for example.
 
 ## Code execution functions
 The modloader provides you with several functions to execute any code files belonging to your mod.
