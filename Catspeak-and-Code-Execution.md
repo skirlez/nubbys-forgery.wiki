@@ -25,11 +25,22 @@ my_function = fun {
 ```
 We'll be using it as an example here.
 
+## `execute_mod_code_file(path)`
+
+The simplest thing you can do is execute one of your code files, and that is what `execute_mod_code_file(path)` does.
+
+```lua
+-- Get and run code file
+execute_mod_code_file("folder/code.meow") -- logs "Hello World!"
+```
+
 
 ## `get_code_file(path)`
 
 You can use `get_code_file(path)` gets the code file at `path` that belongs to this mod.
-This is a **relative path**, meaning it starts from the mod folder.
+This is a **relative path**, meaning it starts from the mod folder. 
+
+After you get the file, you can run it like a function.
 ```lua
 -- Get the file
 file = get_code_file("folder/code.meow")
@@ -52,7 +63,7 @@ file_globals = catspeak_globals(file)
 file_globals.my_function() -- logs "This is my function!"
 ```
 
-You have to run the file before calling the function because the functions are not defined up to that point.
+**Important!** You have to run the file before calling the function because the functions are not defined up to that point.
 It is only when you run the file, and the line `my_function = fun {` is reached, that the function exists.
 You can think of running a code file as **initializing** it, which is the term that will be used to describe this action
 from now on.
@@ -83,15 +94,12 @@ you run once.
 file_globals = init_code_file_and_get_globals("folder/code.meow") -- logs "Hello World!"
 file_globals.my_function() -- logs "This is my function!"
 ```
-## `execute_mod_code_file(path)`
-
-In contrast, sometimes you just want to execute a file, and for that you may use `execute_mod_code_file(path)`
-```lua
--- Get and run code file
-execute_mod_code_file("folder/code.meow") -- logs "Hello World!"
-```
 
 ### A note on performance
-When you get a file using any of these functions, it is read and compiled in real-time **once**, and then cached. Any retrieval after that retrieves that does not read the file from disk or compile anything.
+When you get a file using any of these functions, it is read and compiled in real-time **once**, and then cached. Any retrieval after that retrieves that does not read the file from disk or compile anything. **It's essentially as costly as a few hashmap accesses** (So almost none at all)
 
 Additionally, you may set `compile_all_code_on_load` to `true` in your `mod.json`. This will cause all files to be read and compiled when the mod is loaded, so none of those functions will ever read from disk or compile. It will also prevent your mod from loading if any of your files fail to compile.
+
+### Why so many functions when you can do everything with just 2 of them?
+I imagine people will have many items / perks defined, so using an optimal function could save you quite a few lines.
+Additionally, beginner programmers may be unfamiliar with concepts like variables storing functions, So I think it'll be helpful to have something that abstracts that away somewhat.
