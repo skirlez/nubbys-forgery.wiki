@@ -28,7 +28,7 @@ on_async_http
 3. Make sure to pass in a `name` variable in `var_struct` as well. This name will be logged in case the object errors.
 4. You are allowed to initialize or change these functions post-creation, but be wary!
 doing this, for example:
-```
+```lua
 let inst = instance_create_depth(0, 0, 0, obj_functional_object)
 inst.on_create = fun {
 -- code
@@ -39,7 +39,7 @@ Will cause `on_create` to not get executed, because the Create event already hap
 It will also cause the name to get ignored, as the modloader expects that variable to be initialized when Create is ran.
 
 ## Example use
-```
+```lua
 let inst = instance_create_depth(0, 0, 0, obj_functional_object, {
 	name : "my cool object",
 	on_create : fun {
