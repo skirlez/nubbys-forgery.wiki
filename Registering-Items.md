@@ -1,4 +1,4 @@
-- `register_mod_item(item_struct, item_id)`
+## `register_mod_item(item_struct, item_id)`
 
 Registers this item struct and gives it the ID "`mod_id`:`item_id`".
 Item structs MUST have these variables:
@@ -88,7 +88,7 @@ for how it creates a struct, and
 [items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/items.meow) 
 for how it registers the structs.
 
-- `register_all_mod_items(path)`
+## `register_all_mod_items(path)`
 
 Attempts to register all items in the **relative path** `path` (relative to the mod's root directory).
 It will do so by trying to run every code file's `construct()` function in that directory.
