@@ -12,11 +12,13 @@ This function allows you to transform a **relative path** `path` starting from y
 Registers a sprite with a name. It can later be retrieved with `get_mod_sprite(name)`.
 When the mod is unloaded, this sprite will be freed automatically.
 
-In order to use this function you will need to load the sprite.
+In order to use this function you will need to **load the sprite before calling it**.
 This can be done using the built-in GameMaker functions 
 [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm)
 and 
-[sprite_add_ext](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add_ext.htm).
+[sprite_add_ext](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add_ext.htm), 
+and by storing the sprite as a horizontal spritesheet ([like this](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/sprites/spr_spring_item.png))
+
 Example usage:
 ```lua
 -- Get the full path for use with sprite_add
