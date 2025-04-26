@@ -10,7 +10,8 @@ display_name - string
 description - string
 
 -- The sprite that should be assigned to the item's object
--- See how to register your own sprites in https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Assets-(Sprites,-Audio)
+-- See how to register your own sprites 
+-- in here https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Assets-(Sprites,-Audio)
 sprite - sprite asset
 
 -- The game event on which the item triggers.
