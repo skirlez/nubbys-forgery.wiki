@@ -1,13 +1,13 @@
 The modloader provides several functions for registering assets.
 
-- `mod_get_path(path)`
+## `mod_get_path(path)`
 
 This function allows you to transform a **relative path** `path` starting from your mod's root directory
 (For example: `"sprites/sprite.png"`) into the full path on your computer. Some GameMaker functions want this path, and they will not understand the relative path.
 
 
 
-- `register_mod_sprite(sprite, name)`
+## `register_mod_sprite(sprite, name)`
 
 Registers a sprite with a name. It can later be retrieved with `get_mod_sprite(name)`.
 When the mod is unloaded, this sprite will be freed automatically.
@@ -29,6 +29,10 @@ spring_sprite = sprite_add(spring_sprite_path, 16, false, false, 48, 48)
 register_mod_sprite(spring_sprite, "spr_spring_item")
 ```
 
-- `get_mod_sprite(name)`
+## `get_mod_sprite(name)`
 
 Gets the sprite with that name belonging to your mod.
+Example usage:
+```lua
+item.sprite = get_mod_sprite("spr_spring_item")
+```
