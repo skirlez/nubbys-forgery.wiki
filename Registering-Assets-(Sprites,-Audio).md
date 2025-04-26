@@ -22,7 +22,8 @@ Example usage:
 -- Get the full path for use with sprite_add
 let spring_sprite_path = mod_get_path("sprites/spr_spring_item.png")
 
--- Our sprite is a spritesheet with 16 frames, and we want our origin point to be 48x48, as is standard for 96x96 items.
+-- Say our sprite is a spritesheet with 16 frames, and we want our origin point to be 48x48, as is standard for 96x96 items.
+-- We will run a line like this:
 spring_sprite = sprite_add(spring_sprite_path, 16, false, false, 48, 48)
 
 -- Register the sprite for later use
