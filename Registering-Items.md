@@ -87,7 +87,7 @@ for how it creates a struct, and
 [items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/items.meow) 
 for how it registers the structs.
 
-You can additionally have these variables:
+You can additionally have these variables, but they are optional, and the item will work without them:
 ```
 -- Runs when a round is initialized (before Nubby is launched)
 on_round_init - function
