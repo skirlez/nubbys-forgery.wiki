@@ -28,7 +28,7 @@ The modloader provides a handful of built-in happenings.
 
 |Happening Name|Description|Argument Struct|
 |-|-|-|
-|"on_game_event"|This happening is triggered when *any* of the game's Game Events are triggered| ` { event_name }`|
+|"on_game_event"|This happening is triggered when *any* of the game's Game Events are triggered (see [list](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events))| ` { event_name }`|
 
 
 # Example
