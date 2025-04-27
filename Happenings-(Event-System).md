@@ -27,7 +27,7 @@ The modloader provides a handful of built-in happenings.
 
 |Happening Name|Description|Argument Struct|
 |-|-|-|
-|"on_game_event"|This happening is triggered when *any* of the game's Game Events are triggered| ` { event_name - string  }`|
+|"on_game_event"|This happening is triggered when *any* of the game's Game Events are triggered| ` { event_name }`|
 
 
 # Example
