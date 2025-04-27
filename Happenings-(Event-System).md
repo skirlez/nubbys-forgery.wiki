@@ -3,11 +3,12 @@ Nubby's Forgery has its own event system named Happenings (to avoid confusion be
 # Functions
 
 ## `create_happening(name)`
-Registers a happening and gives it a name. For compatibility with mods, please prefix the name with your mod ID.
-This function also returns the happening struct.
+Creates a happening struct and it gives it a name. Also returns it.
+If the happening already exists, this function will throw an error.
 
 ## `get_happening(name)`
 Returns the happening struct with the given name.
+If the happening doesn't exist, this function will throw an error.
 
 ## `happening.subscribe(callback)`
 This is a method of the happening struct. This is how you supply a callback to a happening.
