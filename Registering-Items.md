@@ -78,10 +78,6 @@ odds_weight_end - number
 
 -- Runs when the item is created
 on_create - function
--- Runs when a round is initialized (before Nubby is launched)
-on_round_init - function
--- Runs once per frame (for every item that exists)
-on_step - function
 -- Runs when triggered
 on_trigger - function
 ```
@@ -90,6 +86,20 @@ If the struct is missing one of these, or if one of these has the wrong type, th
 for how it creates a struct, and 
 [items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/items.meow) 
 for how it registers the structs.
+
+You can additionally have these variables:
+```
+-- Runs when a round is initialized (before Nubby is launched)
+on_round_init - function
+
+-- Runs once per frame (for every item that exists)
+on_step - function
+
+-- Overrides the default behavior for how to evaluate the description translation key
+-- (by default, this is scr_Text(item.description, "\n"))
+description_evaluate - function
+```
+
 
 ## `register_all_mod_items(path)`
 
