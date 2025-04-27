@@ -28,8 +28,8 @@ The modloader provides a handful of built-in happenings.
 
 |Happening Name|Description|Argument Struct|
 |-|-|-|
-|"on_game_event"|This happening is triggered when *any* of the game's Game Events are triggered (see [list](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events))| ` { event_name }`|
-
+|"on_game_event"|This happening is triggered when *any* of the game's Game Events are triggered (see [list](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events))|`{ event_name }`|
+|"on_prepare_round"|This happening is triggered when the game is preparing to start a round. did_win will be `true` if the player just won the previous round.| `{ did_win }`|
 
 # Example
 Registering to "on_game_event"
