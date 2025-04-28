@@ -94,10 +94,6 @@ on_round_init - function
 
 -- Runs once per frame (for every item that exists)
 on_step - function
-
--- Overrides the default behavior for how to evaluate the description translation key
--- (by default, this is scr_Text(item.description, "\n"))
-description_evaluate - function
 ```
 
 
