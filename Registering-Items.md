@@ -14,12 +14,12 @@ description - string
 -- in here https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Assets-(Sprites,-Audio)
 sprite - sprite asset
 
--- The game event on which the item triggers.
+-- The Game Event on which the item triggers.
 -- For a list, see here https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events
-trigger_condition - string
+game_event - string
 
--- Alternate trigger condition's game event for mutant tony
-alt_trigger_condition - string
+-- Alternate Game Event for mutant tony
+alt_game_event - string
 
 -- 1 is used for normal items, 2 is used for upgraded items
 level - number
