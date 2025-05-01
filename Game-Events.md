@@ -11,7 +11,7 @@ Subscribes to a Game Event. You provide a callback function, and it will be ran 
 Example usage:
 ```lua
 subscribe_to_game_event("5Popped", fun {
--- Ran when "5Popped" is ran
+-- Ran when "5Popped" is triggered
 })
 ```
 
