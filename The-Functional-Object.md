@@ -43,10 +43,13 @@ It will also cause the name to get ignored, as the modloader expects that variab
 let inst = instance_create_depth(0, 0, 0, obj_functional_object, {
 	name : "my cool object",
 	on_create : fun {
-	-- code can go here
+		-- code can go here
+		-- making sure to use `self` for instance variables
+		self.a = 0
 	},
 	on_step : fun {
-	-- code can go here
+		-- code can go here
+		self.a += 1
 	},
 	-- not using any draw events
 	visible : false,
