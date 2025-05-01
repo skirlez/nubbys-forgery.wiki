@@ -15,6 +15,9 @@ subscribe_to_game_event("5Popped", fun {
 })
 ```
 
+
+***Important!*** At certain points in the game, Game Events may trigger, but they will not trigger items or perks, for example after pressing the End Round button after a round goes on for a while. However, callbacks provided using `subscribe_to_game_event` **will always get called**, regardless of the game state.
+
 # Creating your own Game Events
 
 Nubby's Forgery patches the game so you can pass any string to `scr_GameEv` and it will work as a Game Event.
@@ -24,3 +27,4 @@ All you'd have to do is set `game_event` to `"ThingHappens"` in the item's struc
 
 Additionally, you can subscribe to the event with `subscribe_to_game_event("ThingHappens", fun { })`.
 There is no need to explicitly create/register new Game Events.
+
