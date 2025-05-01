@@ -1,44 +1,26 @@
-Nubby's Forgery has its own event system named Happenings (to avoid confusion between it, GameMaker events, Nubby's own Game Events...)
+Nubby's Number Factory has a Game Events system. This system is notably used for item/perk triggers: The trigger condition of every item/perk is the name of some Game Event. You can see a list of base Game Events on this wiki, [here](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events).
 
 # Functions
 
-## `create_happening(name)`
-Creates a happening struct and it gives it a name. Also returns it.
-If the happening already exists, this function will throw an error.
+## `scr_GameEv(name)`
+This **base game function** triggers a Game Event.
 
-## `get_happening(name)`
-Returns the happening struct with the given name.
-If the happening doesn't exist, this function will throw an error.
+## `subscribe_to_game_event(name, callback)`
+Subscribes to a Game Event. You provide a callback function, and it will be ran when the Game Event is triggered.
 
-## `happening.subscribe(callback)`
-This is a method of the happening struct. This is how you supply a callback to a happening.
-For example:
+Example usage:
 ```lua
-let happening = get_happening("example_mod:example_happening")
-happening.subscribe(fun {
--- code will run when happening is triggered
+subscribe_to_game_event("5Popped", fun {
+-- Ran when "5Popped" is ran
 })
 ```
 
-## `happening.trigger(argument_struct)`
-Triggers a happening struct, running all of the functions subscribed to it, and passes the `argument_struct` to each of them as a parameter.
+# Creating your own Game Events
 
-# Built-in Happenings
-The modloader provides a handful of built-in happenings.
+Nubby's Forgery patches the game so you can pass any string to `scr_GameEv` and it will work as a Game Event.
+Let's say we want to define a Game Event called `"ThingHappens"`, and we want one of our items to trigger when it triggers.
 
-|Happening Name|Description|Argument Struct|
-|-|-|-|
-|"on_game_event"|This happening is triggered when *any* of the game's Game Events are triggered (see [list](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events))|`{ event_name }`|
-|"on_prepare_round"|This happening is triggered when the game is preparing to start a round. did_win will be `true` if the player just won the previous round.| `{ did_win }`|
+All you'd have to do is set `game_event` to `"ThingHappens"` in the item's struct, and call `scr_GameEv("ThingHappens")` when you want your event to trigger.
 
-# Example
-Registering to "on_game_event"
-```lua
-get_happening("on_game_event").subscribe(fun (argument_struct) {
-    -- argument_struct holds event_name
-    -- we can check if it's a specific one, and run code when that happens
-    if (argument_struct.event_name == "10Popped") {
-    -- run code
-    }
-})
-```
+Additionally, you can subscribe to the event with `subscribe_to_game_event("ThingHappens", fun { })`.
+There is no need to explicitly create/register new Game Events.
