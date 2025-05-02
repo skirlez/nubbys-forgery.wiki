@@ -18,7 +18,7 @@ subscribe_to_game_event("5Popped", fun {
 ```
 
 
-***Important!*** At certain points in the game, Game Events may trigger, but they will not trigger items or perks, for example after pressing the End Round button after a round goes on for a while. However, callbacks provided using `subscribe_to_game_event` **will always get called**, regardless of the game state.
+***Important!*** At certain points in the game, Game Events may trigger, but they will not trigger items or perks, for example after pressing the End Round button when a round goes on for a while. However, callbacks provided using `subscribe_to_game_event` **will always get called**, regardless of the game state.
 
 # Creating your own Game Events
 
