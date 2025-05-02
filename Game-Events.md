@@ -1,4 +1,4 @@
-Nubby's Number Factory has a Game Events system. This system is notably used for item/perk triggers: The trigger condition of every item/perk is the name of some Game Event. You can see a list of base Game Events on this wiki, [here](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events).
+Nubby's Number Factory has a Game Events system. This system is notably used for item/perk triggers: The trigger condition of every item/perk is the name of some Game Event. You can see a list of available Game Events on this wiki, [here](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events).
 
 # Functions
 
@@ -7,6 +7,8 @@ This **base game function** triggers a Game Event.
 
 ## `subscribe_to_game_event(name, callback)`
 Subscribes to a Game Event. You provide a callback function, and it will be ran when the Game Event is triggered.
+
+When a mod is unloaded, its callbacks will be removed automatically.
 
 Example usage:
 ```lua
