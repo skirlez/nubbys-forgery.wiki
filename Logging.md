@@ -15,3 +15,6 @@ log("Hello", "World!!!!")
 ```
 Logs:
 `[example_mod] Hello World!!!!`
+
+## `show_message(text)`
+This GameMaker function could be useful if you don't want to bother with slip. It brings up a window with `text` on it and **pauses the game**, so avoid using it in cases where it could run very often, like in a Step event, as you are forced to close the window to move on to the next frame.
