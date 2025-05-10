@@ -96,7 +96,7 @@ file_globals.my_function() -- logs "This is my function!"
 ```
 
 ### A note on performance
-When you get a file using any of these functions, it is read and compiled in real-time **once**, and then cached. Any retrieval after that retrieves that does not read the file from disk or compile anything. **It's essentially as costly as a few hashmap accesses** (So almost none at all)
+When you get a file using any of these functions, it is read and compiled in real-time **once**, and then cached. Any retrieval after that does not read the file from disk or compile anything. **It's essentially as costly as a few hashmap accesses** (So almost none at all)
 
 Additionally, you may set `compile_all_code_on_load` to `true` in your `mod.json`. This will cause all files to be read and compiled when the mod is loaded, so none of those functions will ever read from disk or compile. It will also prevent your mod from loading if any of your files fail to compile.
 
