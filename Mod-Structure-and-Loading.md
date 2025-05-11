@@ -36,12 +36,13 @@ For an example of a filled `mod.json`, see [the example mod](https://github.com/
 To avoid having everything in one file, you can execute more of your own files from the entrypoint. See this [page](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution).
 
 ## The loading process
-1. Modloader reads mods folder and starts iterating through every mod
-2. `mod.json` is read
-3. Translations folder is read and loaded into the game
-4. Entrypoint code file is initialized and `on_load` is called
+- Modloader reads mods folder and starts iterating through every mod.
+For every mod:
+1. `mod.json` is read
+2. Translations folder is read and loaded into the game
+3. Entrypoint code file is initialized and `on_load` is called
 (You then register your items, perks, supervisors, and so on)
-5. If no errors occurred, the mod is now considered loaded
+4. If no errors occurred, the mod is now loaded
 
 ## Gameplay loading
 "**Gameplay registered**" means this aspect of your mod gets integrated into the appropriate base game system.
