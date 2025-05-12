@@ -10,7 +10,6 @@ Do not move `merger.csx`, it will not work.
 
 Nubby's Forgery targets [UndertaleModCli v0.8.0.0](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.8.0.0).
 
-Steps for developers on Windows
 - Download and install GameMaker 2023.8.2.108 from GameMaker's legacy [release notes](https://gms.yoyogames.com/ReleaseNotes.html) page
 - Clone this repository/find the Code button on the main page, press download ZIP and extract it
 - Download UndertaleModCli
