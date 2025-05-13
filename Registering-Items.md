@@ -95,10 +95,3 @@ on_round_init - function
 -- Runs once per frame (for every item that exists)
 on_step - function
 ```
-
-
-## `register_all_mod_items(path)`
-
-Attempts to register all items in the **relative path** `path` (relative to the mod's root directory).
-It will do so by trying to run every code file's `construct()` function in that directory.
-If the file doesn't have one, it will log an error and skip to the next item. Item IDs are inferred from the code files' filenames.
