@@ -1,0 +1,58 @@
+## `mod_register_supervisor(supervisor_struct, supervisor_id)`
+Registers this supervisor struct and gives it the ID `"{mod_id}:{supervisor_id}"`. Supervisor structs MUST have these variables:
+
+# Supervisor Struct
+### `display_name` - String
+The translation key of the supervisor's name.
+
+### `description` - String
+The translation key of the supervisor's description
+
+### `sprites` - Supervisor Sprites Struct
+More on this struct below, in the next section
+
+### `name_color` - Color
+The name of the color on the supervisor selection screen.
+
+### `cost` - Number
+The cost of the supervisor in stars. 0 is recommended.
+
+### `on_create` - Function
+Ran when the supervisor object is created at the start of the game.
+
+### `on_destroy` - Function
+Ran when the game ends and you go to the menu/restart
+
+# Supervisors Sprites Struct
+
+The sprites struct must have the following variables:
+### `idle_neutral` - Sprite
+The idle sprite for this supervisor, used during gameplay
+
+### `preview` - Sprite
+The preview sprite for this supervisor, used during the selection screen
+
+
+## Optional variables
+The sprites struct *can* have the following variables, but it doesn't have to. Any missing variable
+will get set to whatever `idle_neutral` is.
+
+### `angry` - Sprite
+### `evil` - Sprite
+### `head_swivel` - Sprite
+### `scream` - Sprite
+### `idle_happy` - Sprite
+### `idle_sad` - Sprite
+### `idle_weird` - Sprite
+
+## Optional (Tutorial) variables
+Not only do you not need the following variables, but they don't need you... They are only used in the tutorial, where you can't select your supervisor.
+
+### `talk` - Sprite
+### `sad` - Sprite
+
+## These Ones are Literally Unused,
+But did you know every supervisor in the game has them anyway?
+ 
+### `happy` - Sprite
+### `idle_grimace` - Sprite
