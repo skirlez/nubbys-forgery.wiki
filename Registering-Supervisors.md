@@ -1,5 +1,5 @@
 ## `mod_register_supervisor(supervisor_struct, supervisor_id)`
-Registers this supervisor struct and gives it the ID `"{mod_id}:{supervisor_id}"`. Supervisor structs MUST have these variables:
+Registers this supervisor struct and gives it the ID `"{mod_id}:{supervisor_id}"`. Supervisor structs MUST have all the variables in the next section. If any are missing, it will not get registered.
 
 # Supervisor Struct
 ### `display_name` - String
