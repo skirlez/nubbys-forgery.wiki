@@ -1,97 +1,99 @@
 ## `mod_register_item(item_struct, item_id)`
 
 Registers this item struct and gives it the ID `"{mod_id}:{item_id}"`.
-Item structs MUST have these variables:
-```
--- The translation key of the item's name
-display_name - string
+Item structs MUST have all the variables in the next section. If any are missing, it will not get registered.
 
--- The translation key of the item's description
-description - string
+# Item Struct
+### `display_name` - String
+The translation key of the item's name
 
--- The sprite that should be assigned to the item's object
--- See how to register your own sprites 
--- in here https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Assets-(Sprites,-Audio)
-sprite - sprite asset
+### `description` - String
+The translation key of the item's description
 
--- The Game Event on which the item triggers.
--- For a list, see here https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events
-game_event - string
+### `sprite` - Sprite
+The sprite that should be assigned to the item's object
 
--- Alternate Game Event for mutant tony
-alt_game_event - string
+### `game_event` - String
+The Game Event on which the item triggers.
+For a list, see here https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events
 
--- 1 is used for normal items, 2 is used for upgraded items
-level - number
+### `alt_game_event` - String
+Alternate Game Event for mutant tony
 
--- Item types:
--- 0 - Item
--- 1 - Upgraded Item
--- 2 - Corrupted Item
--- 3 - Upgraded Corrupted Item
--- 4 - Food
-type - number
+### `level` - Number
+1 - Normal item
 
--- Item tiers:
--- 0 - Common
--- 1 - Rare
--- 2 - Ultra Rare
-tier - number
+2 - Upgraded item
 
--- Relates to unused gameplay mechanics. Tinker with at your own risk.
-status - number
+### `tier` - Number
+0 - Common
 
--- effect_id is a string describing what the item does
--- It is only used for identification by other objects in code,
--- for example the The Eggy Perk, the perk that retriggers summoning items,
--- checks this variable so it knows what to retrigger.
--- For a list of base game effects see TODO
-effect_id - string
+1 - Rare
 
--- Which pool this item will show up in
--- 0 - Unobtainable
--- 1 - Nubby-Mart
--- 2 - Black Market
--- 3 - Café Nubby
+2 - Ultra Rare
 
--- Do not set it to 3.
-pool - number
+### Augment - String
+`"none"` - Used by non-corrupted items
 
--- Price added to the item's base rarity price (can be negative)
--- Base rarity prices:
--- Common - 5
--- Rare, Ultra-Rare - 10
-offset_price - number
+`"corrupted"` - Used by corrupted items
 
--- Upgrade's item ID
-upgrade_item_id - string
+### effect - String
+String describing what the item does
+It is only used for identification by other objects in code,
+for example the The Eggy Perk, the perk that retriggers summoning items,
+checks this variable so it knows what to retrigger.
+For a list of base game effects see TODO
 
--- Odds that affect the item's chance of appearing in early, mid, and endgame.
--- 5, 5, 5 is the default.
-odds_weight_early - number
-odds_weight_mid - number
-odds_weight_end - number
+### `pool` - Number
+Which pool this item will show up in
 
--- Event functions
--- These functions are going to be called by the modloader!
--- In all event functions, self is the instance of the item running this code
+0 - Unobtainable
 
--- Runs when the item is created
-on_create - function
--- Runs when triggered
-on_trigger - function
-```
-If the struct is missing one of these, or if one of these has the wrong type, the modloader will warn about it and not register the item. See the example mod's 
+1 - Nubby-Mart
+
+2 - Black Market
+
+3 - Café Nubby
+
+Do not set it to 3.
+
+### `offset_price` - Number
+Price added to the item's base rarity price (can be negative)
+Base rarity prices:
+
+Common - 5
+
+Rare, Ultra-Rare - 10
+
+
+### `upgrade_item_id` - String
+Upgrade's item ID
+
+### `odds_weight_early`, `odds_weight_mid`, `odds_weight_end` - Number
+
+Odds that affect the item's chance of appearing in early, mid, and endgame.
+5, 5, 5 is the default. Vanilla values never go above 5 in these variables,
+but increasing them beyond that does work.
+
+### `on_create` - Function
+Runs when the item is created.
+
+### `on_trigger` - Function
+Runs when the item is triggered. 
+
+
+## Optional variables
+
+You can additionally have these variables, but they are optional, and the item will work without them:
+### `on_round_init` - Function
+Runs when the round is initialized (before Nubby is launched)
+
+### `on_step` - Function
+Runs every frame
+
+## Example
+See the example mod's 
 [example_item.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/example_item.meow) 
 for how it creates a struct, and 
 [items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/items.meow) 
 for how it registers the structs.
-
-You can additionally have these variables, but they are optional, and the item will work without them:
-```
--- Runs when a round is initialized (before Nubby is launched)
-on_round_init - function
-
--- Runs once per frame (for every item that exists)
-on_step - function
-```
