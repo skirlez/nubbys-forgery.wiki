@@ -11,8 +11,14 @@ The translation key of the supervisor's description
 ### `sprites` - Supervisor Sprites Struct
 More on this struct below, in the next section
 
+### `clicked_sounds` - Array of Sounds
+An array of sounds to play when your supervisor is clicked in the selection screen. Can be empty.
+
+### `go_sound` - Sound
+The sound that plays when you press GO with your supervisor selected. (Base Tony uses `au_Tony_VOGo`)
+
 ### `name_color` - Color
-The name of the color on the supervisor selection screen.
+The color of the supervisor's name on the supervisor selection screen.
 
 ### `cost` - Number
 The cost of the supervisor in stars. 0 is recommended.
@@ -32,11 +38,11 @@ The idle sprite for this supervisor, used during gameplay
 ### `preview` - Sprite
 The preview sprite for this supervisor, used during the selection screen
 
-
 ## Optional variables
 The sprites struct *can* have the following variables, but it doesn't have to. Any missing variable
 will get set to whatever `idle_neutral` is.
 
+### `preview_clicked` - Sprite
 ### `angry` - Sprite
 ### `evil` - Sprite
 ### `head_swivel` - Sprite
