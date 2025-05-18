@@ -8,13 +8,14 @@ This function allows you to transform a **relative path** `path` starting from y
 `warn` decides whether or not the modloader should check and warn if the file you're trying to get the path of really exists.
 By default it gets passed in as `true`.
 
+# Sprites
+
 ## `mod_register_sprite(sprite, name)`
 
 Registers a sprite with a name. It can later be retrieved with `mod_get_sprite(name)`.
-When the mod is unloaded, this sprite will be freed automatically.
+When the mod is unloaded, this sprite will be freed automatically (if added at runtime).
 
-In order to use this function you will need to **load the sprite before calling it**.
-This can be done using the built-in GameMaker functions 
+This function does not handle importing the sprite. That is done using the built-in GameMaker functions 
 [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm)
 and 
 [sprite_add_ext](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add_ext.htm), 
@@ -39,4 +40,26 @@ Gets the sprite with that name belonging to your mod.
 Example usage:
 ```lua
 item.sprite = mod_get_sprite("spr_spring_item")
+```
+
+# Sounds
+## `mod_register_sound(sound, name)`
+
+Much like `mod_register_sprite`, this registers a sound with a name. It can later be retrieved with `mod_get_sound(name)`.
+When the mod is unloaded, this sound will be freed automatically (if it was added at runtime).
+
+This function does not handle importing the sound. That is done by the built-in GameMaker function [audio_create_stream](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Audio/audio_create_stream.htm), and by storing your file in .ogg format.
+
+Example usage:
+```lua
+let sound = audio_create_stream(mod_get_path("sounds/my_sound_file.ogg"))
+mod_register_sound(breaking_sound, "snd_my_sound")
+```
+
+## `mod_get_sound(name)`
+
+Gets the sound with that name belonging to your mod.
+Example usage:
+```lua
+supervisor.go_sound = mod_get_sound("snd_my_sound")
 ```
