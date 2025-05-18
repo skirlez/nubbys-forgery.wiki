@@ -4,7 +4,7 @@ You run it and it should just work. In the future I'll add a configuration file 
 
 # Logging
 
-## `log(text...)`
+## `mod_log(text...)`
 Takes in up to 16 text arguments, and logs all of them with space `" "` as a separator. Your mod ID prefixes the log message.
 
 Example usage:
