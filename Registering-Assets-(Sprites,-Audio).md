@@ -8,9 +8,9 @@ This function allows you to transform a **relative path** `path` starting from y
 `warn` decides whether or not the modloader should check and warn if the file you're trying to get the path of really exists.
 By default it gets passed in as `true`.
 
-## `register_mod_sprite(sprite, name)`
+## `mod_register_sprite(sprite, name)`
 
-Registers a sprite with a name. It can later be retrieved with `get_mod_sprite(name)`.
+Registers a sprite with a name. It can later be retrieved with `mod_get_sprite(name)`.
 When the mod is unloaded, this sprite will be freed automatically.
 
 In order to use this function you will need to **load the sprite before calling it**.
@@ -30,13 +30,13 @@ let spring_sprite_path = mod_get_path("sprites/spr_spring_item.png")
 spring_sprite = sprite_add(spring_sprite_path, 16, false, false, 48, 48)
 
 -- Register the sprite for later use
-register_mod_sprite(spring_sprite, "spr_spring_item")
+mod_register_sprite(spring_sprite, "spr_spring_item")
 ```
 
-## `get_mod_sprite(name)`
+## `mod_get_sprite(name)`
 
 Gets the sprite with that name belonging to your mod.
 Example usage:
 ```lua
-item.sprite = get_mod_sprite("spr_spring_item")
+item.sprite = mod_get_sprite("spr_spring_item")
 ```
