@@ -11,7 +11,7 @@ Example usage:
 
 Say our `mod_id` is `"example_mod"`
 ```lua
-log("Hello", "World!!!!")
+mod_log("Hello", "World!!!!")
 ```
 Logs:
 `[example_mod] Hello World!!!!`
