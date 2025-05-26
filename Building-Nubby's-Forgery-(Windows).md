@@ -10,10 +10,17 @@ Do not move `merger.csx`, it will not work.
 
 Nubby's Forgery targets [UndertaleModCli v0.8.1.1](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.8.1.1).
 
-- Download and install GameMaker 2023.8.2.108 from GameMaker's legacy [release notes](https://gms.yoyogames.com/ReleaseNotes.html) page
+### GameMaker setup
+
+- Download and install GameMaker 2023.11.1.129 from GameMaker's [releases page](https://releases.gamemaker.io/release-notes/2023/11)
+- Launch GameMaker and let it install the 2023.11.1.160 runtime
+- You can close it once it reaches project selection
+
+### Script setup
+
 - Clone this repository/find the Code button on the main page, press download ZIP and extract it
 - Download UndertaleModCli
-- Copy and rename `.variables.structure.bat` to `.variables.bat` (Running any of the `.bat` scripts does this for you automatically)
+- Copy and rename `.variables.structure.bat` to `.variables.bat`
 - Open `.variables.bat` (for editing) to fill the path variables
 
 ## Building
