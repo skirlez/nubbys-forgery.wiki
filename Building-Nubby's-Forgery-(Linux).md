@@ -18,9 +18,8 @@ Additionally, You will need to install the libraries and programs detailed in Ga
 
 - Install and Launch GameMaker
 - Go to File->Preferences->Runtime Feeds
-- Click "Add", write "Master" into the field on the left, and "https://gms.yoyogames.com/Zeus-Runtime.rss" into the field on the right
-- This runtime feed may already be there. I don't know.
-- Go to Runtime Feeds->Master
+- Click "Add", write "Stable" into the field on the left, and "https://gms.yoyogames.com/Zeus-Runtime.rss" into the field on the right
+- Go to Runtime Feeds->Stable
 - Find and download the 2023.11.1.160 runtime
 
 ### Build script setup
