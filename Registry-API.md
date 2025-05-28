@@ -4,6 +4,9 @@ A registry holds a connection between mod resources like items, perks, superviso
 
 The identifier, whatever it may be, is referred to as the **left**. The resource struct is referred to as the **right**.
 
+### But why should I care????????
+These data structures allow you to obtain a resource from its string ID and vice-versa, and to obtain a resource from its index and vice-versa.
+
 ## `global.registry`
 This registry connects resources to **string ids**. For example, it may hold a connection between an item struct and an ID like `"my_cool_mod:my_cool_item"`
 
