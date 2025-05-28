@@ -54,7 +54,7 @@ But say you want to access a **function** defined inside your code file. You nee
 This can be done like so, with Catspeak's own `catspeak_globals` function:
 ```lua
 -- Get the file
-file = get_code_file("folder/code.meow")
+file = mod_get_code_file("folder/code.meow")
 -- Run it so the functions get defined, if you haven't ran it before
 file() -- logs "Hello World!"
 -- Get file globals
