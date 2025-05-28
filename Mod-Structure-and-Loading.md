@@ -60,6 +60,7 @@ You press GO ->
 In an **arbitrary and unknown order:**
 - Items are indexed
 - Perks are indexed
+- Your supervisor's create event, if it is selected, is ran
 - Your supervisor's gameplay sprites, if it is selected, are indexed
 
 There is no manual "de-indexing" process, as the objects holding these arrays gets destroyed once you abandon/win a game, and in fact only starts existing when you start a game.
