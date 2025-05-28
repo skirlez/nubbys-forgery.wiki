@@ -46,7 +46,7 @@ For every mod:
 
 ## Gameplay loading/Indexing
 
-Nubby's Number Factory keeps most of its data in several large arrays, with each index in each array corresponding to some property of an item.
+Nubby's Number Factory keeps most of its resource data in several large arrays, with each index in each array corresponding to some property of an item.
 For example, the Pants item takes index 0. In the array responding to item description (`obj_ItemMGMT.ItemDesc`), you will find the Pants description inside index 0 there. (`obj_ItemMGMT.ItemDesc[0]`)
 
 So, when the modloader indexes some resource, it means those arrays are resized to fit a new index, and all the arrays are filled with the resource's data at that new index. Thus, your resource gets integrated into some base game system.
