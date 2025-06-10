@@ -68,12 +68,5 @@ There is no manual "de-indexing" process, as the objects holding these arrays ge
 
 ## Mod unloading
 1. Entrypoint code file's `on_unload` function is called
-2. Game Event callbacks are deregistered
-3. Items are deregistered
-4. Perks are deregistered
-5. Supervisors are deregistered
-6. Translation keys are removed
-7. Sprites are deleted
-8. Audio streams are destroyed
-9. Cached code files are removed
-10. The mod is no longer loaded
+2. All resources belonging to the mod are cleaned up
+3. The mod is no longer loaded
