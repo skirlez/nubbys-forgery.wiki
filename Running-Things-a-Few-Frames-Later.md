@@ -27,4 +27,4 @@ It is valid to pass `0` into frames, which will execute your function as soon as
 
 It is invalid to pass `"g"`, which will Explode the game.
 
-The modloader will automatically clean up any of your functions that are in the queue when it is unloaded, so don't worry about that.
+The modloader will automatically clean up any of your functions that are in the queue when your mod is unloaded, so don't worry about that.
