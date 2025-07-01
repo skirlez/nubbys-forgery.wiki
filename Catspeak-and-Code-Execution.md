@@ -87,3 +87,25 @@ mod_get_code_file_globals("folder/code.meow") -- does not log
 When you get a file using any of these functions, it is read and compiled in real-time **once**, and then cached. Any retrieval after that does not read the file from disk or compile anything. **It's essentially as costly as a few hashmap accesses** (So almost none at all)
 
 Additionally, you may set `compile_all_code_on_load` to `true` in your `mod.json`. This will cause all files to be read and compiled when the mod is loaded, so none of those functions will ever read from disk or compile. It will also prevent your mod from loading if any of your files fail to compile.
+
+# Registering functions globally
+If you have a function that you would like to be able to use from anywhere in your mod, there's `mod_register_function`:
+
+## `mod_register_function(name, function)`
+This function takes in the name you'd like the function to have, and the function. The function can have as many parameters as you'd like
+(as it is you who calls it.)
+
+GML Example:
+```gml
+mod_register_function("any", function(obj) {
+    return instance_find(obj, 0);
+})
+```
+Catspeak Example:
+```lua
+mod_register_function("any", fun(obj) {
+    return instance_find(obj, 0);
+})
+```
+
+After this is executed, you can call `any(obj)` at any other code file in the mod.
