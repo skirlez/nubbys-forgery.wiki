@@ -56,4 +56,4 @@ let inst = instance_create_depth(0, 0, 0, obj_functional_object, {
 })
 ```
 
-Example mod's `supervisors/supervisor.meow`: https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/supervisors/example_supervisor.meow
+Example mod's `supervisors/supervisor.meow`: https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/supervisors/example_supervisor.gml
