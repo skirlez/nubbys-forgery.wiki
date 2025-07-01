@@ -18,13 +18,9 @@ This registry connects resources to Nubby **indices**. For example, it may hold 
 Due to the nature of Nubby's Indices (the objects that hold the arrays the indices are for don't exist outside of gameplay), this registry will either be empty outside of gameplay or filled with an older run's data.
 
 # Resource types
-0 - Item
+The following constants are exposed:
 
-1 - Perk
-
-2 - Supervisor
-
-(This will probably be some enum in the future...)
+`mod_resource_item`, `mod_resource_perk`, `mod_resource_supervisor`
 
 # Functions
 ## `mod_registry_get_left(registry, type, right)`
@@ -33,8 +29,8 @@ Gets the left of a registry by supplying the right.
 Example usage: Get a string ID or index of an item by supplying its item struct:
 ```lua
 let item = ...
-let string_id = mod_registry_get_left(global.registry, 0, item_struct)
-let index = mod_registry_get_left(global.index_registry, 0, item_struct)
+let string_id = mod_registry_get_left(global.registry, mod_resource_item, item_struct)
+let index = mod_registry_get_left(global.index_registry, mod_resource_item, item_struct)
 ```
 
 ## `mod_registry_get_right(registry, type, left)`
@@ -42,7 +38,7 @@ Gets the right of a registry by supplying the left.
 
 Example usage: Get a perk struct by supplying a string ID:
 ```lua
-let perk = mod_registry_get_right(global.registry, 1, "my_cool_mod":"my_cool_perk")
+let perk = mod_registry_get_right(global.registry, mod_resource_perk, "my_cool_mod":"my_cool_perk")
 ```
 
 ## `mod_registries_exchange(from, to, type, left)`
@@ -50,5 +46,5 @@ Gets the left of one registry by supplying the left of another.
 
 Example usage: Get an item index by supplying an item ID:
 ```lua
-let index = mod_registries_exchange(global.registry, global.index_registry, 0, "my_cool_mod:my_cool_item")
+let index = mod_registries_exchange(global.registry, global.index_registry, mod_resource_item, "my_cool_mod:my_cool_item")
 ```
