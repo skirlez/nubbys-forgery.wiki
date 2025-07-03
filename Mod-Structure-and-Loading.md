@@ -1,4 +1,4 @@
-Nubby's Forgery has a modular structure. The only two files you really need are `mod.json`, and a `*.meow` file called the **entrypoint**, which is specified in `mod.json`.
+Nubby's Forgery has a modular structure. The only two files you really need are `mod.json`, and a `*.meow`/`*.gml` file called the **entrypoint**, which is specified in `mod.json`.
 
 ## `mod.json`
 ```gml
