@@ -1,0 +1,24 @@
+- [Home](https://github.com/Skirlez/nubbys-forgery/wiki/Home)
+
+- Mod structure
+  - [Mod Structure and Loading](https://github.com/Skirlez/nubbys-forgery/wiki/Mod-Structure-and-Loading)
+  - [Catspeak and Code Execution](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution)
+- Registration
+  - [Registry API](https://github.com/Skirlez/nubbys-forgery/wiki/Registry-API)
+  - [Registering Assets (Sprites, Audio)](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Assets-(Sprites,-Audio))
+  - [Registering Items](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Items)
+  - [Registering Perks](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Perks)
+  - [Registering Supervisors](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Supervisors)
+- Game Events
+  - [Game Events](https://github.com/Skirlez/nubbys-forgery/wiki/Game-Events)
+  - [List of Game Events](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events)
+- Misc
+  - [Running Things a Few Frames Later](https://github.com/Skirlez/nubbys-forgery/wiki/Running-Things-a-Few-Frames-Later)
+  - [Logging](https://github.com/Skirlez/nubbys-forgery/wiki/Logging)
+  - [Adding your own variables to the autosave](https://github.com/Skirlez/nubbys-forgery/wiki/Adding-your-own-variables-to-the-autosave)
+  - [The Functional Object](https://github.com/Skirlez/nubbys-forgery/wiki/The-Functional-Object)
+  - [Very Important Hotkeys !!!](https://github.com/Skirlez/nubbys-forgery/wiki/Very-Important-Hotkeys-!!!)
+  - [Managing your own global variables](https://github.com/Skirlez/nubbys-forgery/wiki/Managing-your-own-global-variables)
+- Building
+  - [Building Nubby's Forgery (Linux)](https://github.com/Skirlez/nubbys-forgery/wiki/Building-Nubby's-Forgery-(Linux))
+  - [Building Nubby's Forgery (Windows)](https://github.com/Skirlez/nubbys-forgery/wiki/Building-Nubby's-Forgery-(Windows))
