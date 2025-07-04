@@ -108,4 +108,4 @@ mod_register_function("any", fun(obj) {
 })
 ```
 
-After this is executed, you can call `any(obj)` at any other code file in the mod.
+After this is executed, you can call `any(obj)` anywhere in the mod.
