@@ -39,8 +39,8 @@ Alternate Game Event for mutant tony
 
 ### effect - String
 String describing what the item does
-It is only used for identification by other objects in code,
-for example the The Eggy Perk, the perk that retriggers summoning items,
+It is only used for identification by other objects in code.
+For example: The Eggy Perk, the perk that retriggers summoning items,
 checks this variable so it knows what to retrigger.
 For a list of base game effects see TODO
 
