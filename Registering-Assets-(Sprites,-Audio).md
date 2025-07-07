@@ -28,7 +28,7 @@ let spring_sprite_path = mod_get_path("sprites/spr_spring_item.png")
 
 -- Say our sprite is a spritesheet with 16 frames, and we want our origin point to be 48x48, as is standard for 96x96 items.
 -- We will run a line like this:
-spring_sprite = sprite_add(spring_sprite_path, 16, false, false, 48, 48)
+let spring_sprite = sprite_add(spring_sprite_path, 16, false, false, 48, 48)
 
 -- Register the sprite for later use
 mod_register_sprite(spring_sprite, "spr_spring_item")
