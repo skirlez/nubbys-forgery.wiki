@@ -53,7 +53,7 @@ This function does not handle importing the sound. That is done by the built-in 
 Example usage:
 ```lua
 let sound = audio_create_stream(mod_get_path("sounds/my_sound_file.ogg"))
-mod_register_sound(breaking_sound, "snd_my_sound")
+mod_register_sound(sound, "snd_my_sound")
 ```
 
 ## `mod_get_sound(name)`
