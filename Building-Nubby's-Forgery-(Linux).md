@@ -10,7 +10,8 @@ Do not move `merger.csx`, it will not work.
 
 Nubby's Forgery targets [UndertaleModCli v0.8.1.1](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.8.1.1).
 
-You need a GameMaker IDE version that supports the 2023.11.1.160 runtime. the Ubuntu IDE is in beta, but if you select the one closest to 2023.11.1.160, it should work. That would be the Ubuntu (Beta) release [here](https://releases.gamemaker.io/release-notes/2023/11).
+You need a GameMaker IDE version that supports the 2023.11.1.160 runtime.
+Unfortunately, all downloads to old Ubuntu Beta IDE versions have been removed from GameMaker's site. I do happen to have a version of the Ubuntu Beta IDE without Beta branding that also used to exist on GameMaker's site, and I archived it [here](https://github.com/Skirlez/gamemaker-ubuntu-archive/releases/tag/v2023.11.1.129). It will work for building Forgery.
 
 Additionally, You will need to install the libraries and programs detailed in GameMaker's [Setting Up For Ubuntu](https://gamemaker.zendesk.com/hc/en-us/articles/235186168-Setting-Up-For-Ubuntu) page.
 
