@@ -20,6 +20,7 @@ Additionally, You will need to install the libraries and programs detailed in Ga
 - Install and Launch GameMaker
 - Go to File->Preferences->Runtime Feeds
 - Find and download the 2023.11.1.160 runtime
+
 (It may just prompt you to download it on launch)
 
 ### Build script setup
