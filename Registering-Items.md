@@ -32,16 +32,17 @@ Alternate Game Event for mutant tony
 
 2 - Ultra Rare
 
-### Augment - String
+### `augment` - String
 `"none"` - Used by non-corrupted items
 
 `"corrupted"` - Used by corrupted items
 
-### effect - String
-String describing what the item does
+### `effect` - String
+String describing what the item does.
 It is only used for identification by other objects in code.
-For example: The Eggy Perk, the perk that retriggers summoning items,
-checks this variable so it knows what to retrigger.
+
+For example: The Eggy Perk (the perk that retriggers summoning items)
+checks this variable, and any item with the value `"summoner"` is retriggered.
 For a list of base game effects see TODO
 
 ### `pool` - Number
