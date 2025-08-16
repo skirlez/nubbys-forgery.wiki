@@ -38,7 +38,7 @@ Gets the right of a registry by supplying the left.
 
 Example usage: Get a perk struct by supplying a string ID:
 ```lua
-let perk = mod_registry_get_right(global.registry, mod_resource_perk, "my_cool_mod":"my_cool_perk")
+let perk = mod_registry_get_right(global.registry, mod_resource_perk, "my_cool_mod:my_cool_perk")
 ```
 
 ## `mod_registries_exchange(from, to, type, left)`
