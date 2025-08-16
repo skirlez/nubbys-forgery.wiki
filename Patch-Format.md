@@ -1,0 +1,116 @@
+# .gmlp Patch Format
+Nubby's Forgery uses its own special patching format. It is designed to be easy to use, resistant to code file updates, and for the patches to be able to used together on the same file, when possible.
+(As of now mods can't use this yet, but they will be able to in the future. The modloader itself already uses it, see `/patches` in the source code)
+
+The file has two sections.
+
+# Meta Section
+The meta section starts with `meta:`.
+It has two variables you can set:
+
+### `target` 
+Takes in a code file's name, as it is shown in UndertaleModTool
+
+### `critical`
+Defines whether or not this patch is critical for your mods functionality (cannot work without it).
+takes a boolean value, and is true by default (You don't have to specify it at all)
+
+Example Meta section:
+```
+meta:
+target = gml_GlobalScript_scr_Load_AutoSave
+critical = false
+```
+
+# Patch Section
+The patch section starts with `patch:`
+It is a list of operations which defines which changes will be made to a file. You can think of this section
+as moving a cursor around the file (called the position), and writing things at the cursor's position.
+The cursor's position is a line number, and it starts at 1.
+
+There are two types of operations: Moving operations, which change the cursor's position, and writing operations, which add text to the code file.
+
+## Moving Operations
+
+### `move(lines)`
+Adds `lines` to the position.
+
+Example:
+```
+move(5)
+move(-2)
+```
+Moves the position down 5 lines, then up 2 lines.
+
+### `move_to (line)`
+Sets the position to `line`.
+
+Example:
+```
+move_to(9)
+move_to(1)
+```
+Sets the position to line 9. Then, it sets the position to line 1, the start of the file.
+
+### `move_to_end()`
+
+Example:
+```
+move_to_end()
+```
+Sets the position to the last line in the file.
+
+### `find_line_with(substring)`
+Moves the position to the first line with `substring`, starting from this line.
+Note that if you are already on a line with the substring, this operation won't move.
+
+Example:
+```
+find_line_with(
+    'abc = 5'
+)
+```
+Sets the current position to the first line it finds with `abc = 5`.
+### `reverse_find_line_with(substring)`
+Exactly the same as `find_line_with`, but checks backwards instead of forwards.
+
+## Writing operations
+There are three writing operations:
+`write_before`, `write_after`, and `write_replace`.
+
+### `write_before(string)` and `write_after(string)`
+These operations add a piece of text before or after the current line. It should be noted that, for example, if on line 5,
+writing "after" means "between" lines 5 and 6, and writing "before" means "between" lines 4 and 5.
+
+Examples from the modloader's patches:
+```
+meta:
+target = gml_Object_obj_SupervisorPreviewMAIN_Step_0
+patch:
+find_line_with('switch (SVPreviewVal)')
+write_before(
+	'on_supervisor_preview_choose_clicked_audio()'
+)
+```
+This patch finds the first line matching `switch (SVPreviewVal)`, and calls a function *before* it is ran.
+
+```
+meta:
+target = gml_Object_obj_LoadGameBtn_Create_0
+patch:
+move_to_end()
+write_after(
+'missing_resources = load_button_is_save_loadable()
+mod_message = noone'
+)
+```
+This patch adds a piece of code to the end of the file.
+
+### `write_replace(string)`
+This function replaces the contents of the entire line with your string.
+
+Examples:
+TODO
+
+# Conflicts
+TODO
