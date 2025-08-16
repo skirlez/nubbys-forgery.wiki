@@ -12,8 +12,9 @@ It has two variables you can set:
 Takes in a code file's name, as it is shown in UndertaleModTool
 
 ### `critical`
-Defines whether or not this patch is critical for your mods functionality (cannot work without it).
-takes a boolean value, and is true by default (You don't have to specify it at all)
+Defines whether or not this patch is critical for your mod's functionality (cannot work without it).
+takes a boolean value, and is true by default (You don't have to specify it at all).
+This value will be used for resolving patch conflicts (See section below)
 
 Example Meta section:
 ```
