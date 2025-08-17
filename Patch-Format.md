@@ -33,57 +33,86 @@ There are two types of operations: Moving operations, which change the cursor's 
 
 ## Moving Operations
 
-### `move(lines)`
+<details>
+  <summary><h2>move(lines)</h2></summary>
+
 Adds `lines` to the position.
 
 Example:
+
 ```
 move(5)
 move(-2)
 ```
+
 Moves the position down 5 lines, then up 2 lines.
 
-### `move_to (line)`
+</details>
+
+<details>
+  <summary><h2>move_to(line)</h2></summary>
+
 Sets the position to `line`.
 
 Example:
+
 ```
 move_to(9)
 move_to(1)
 ```
+
 Sets the position to line 9. Then, it sets the position to line 1, the start of the file.
 
-### `move_to_end()`
+</details>
+
+<details>
+  <summary><h2>move_to_end()</h2></summary>
 
 Example:
+
 ```
 move_to_end()
 ```
+
 Sets the position to the last line in the file.
 
-### `find_line_with(substring)`
+</details>
+
+<details>
+  <summary><h2>find_line_with(substring)</h2></summary>
+
 Moves the position to the first line with `substring`, starting from this line.
 Note that if you are already on a line with the substring, this operation won't move.
 
 Example:
+
 ```
 find_line_with(
     'abc = 5'
 )
 ```
+
 Sets the current position to the first line it finds with `abc = 5`.
-### `reverse_find_line_with(substring)`
+
+</details>
+
+<details>
+  <summary><h2>reverse_find_line_with(substring)</h2></summary>
+
 Exactly the same as `find_line_with`, but checks backwards instead of forwards.
 
-## Writing operations
-There are three writing operations:
-`write_before`, `write_after`, and `write_replace`.
+</details>
 
-### `write_before(string)` and `write_after(string)`
-These operations add a piece of text before or after the current line. It should be noted that, for example, if on line 5,
-writing "after" means "between" lines 5 and 6, and writing "before" means "between" lines 4 and 5.
+## Writing operations
+
+<details>
+  <summary><h2>write_before(string) and write_after(string)</h2></summary>
+
+These operations add a piece of text before or after the current line.
+It should be noted that, for example, if on line 5, writing "after" means "between" lines 5 and 6, and writing "before" means "between" lines 4 and 5.
 
 Examples from the modloader's patches:
+
 ```
 meta:
 target = gml_Object_obj_SupervisorPreviewMAIN_Step_0
@@ -93,6 +122,7 @@ write_before(
 	'on_supervisor_preview_choose_clicked_audio()'
 )
 ```
+
 This patch finds the first line matching `switch (SVPreviewVal)`, and calls a function *before* it is ran.
 
 ```
@@ -105,13 +135,34 @@ write_after(
 mod_message = noone'
 )
 ```
+
 This patch adds a piece of code to the end of the file.
 
-### `write_replace(string)`
+</details>
+
+<details>
+  <summary><h2>write_replace(string)</h2></summary>
+
 This function replaces the contents of the entire line with your string.
 
 Examples:
 TODO
 
-# Conflicts
-TODO
+</details>
+
+# Merging and Conflicts
+Forgery Manager allows you to order the mods before patching; this is the order in which patches apply.
+Mods that are closer to the top:
+- Have their `write_before` code executed earlier
+- Have their `write_after` code executed last
+- Have priority in case of conflict
+
+In the case where two or more patches use `write_replace` on the same line, there is a conflict; the patcher must choose which one to apply.
+
+It will first check if all but one patches are uncritical patches; if so it will apply the critical patch.
+
+In the case where there's two or more critical patches:
+- We cannot proceed. An error will be shown to the user prompting to disable one or more mods from the list of mods
+
+In the case where there's two or more uncritical patches:
+- The patcher will apply the patch from the mod closest to the top of the list
