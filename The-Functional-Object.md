@@ -23,7 +23,7 @@ on_async_http
 ```
 
 ## Usage notes
-1. In the functions you pass in, `self` will refer to the functional object instance. You can use it to access the instance's variables.
+1. In the functions you pass in, a parameter will be supplied with the ID of the instance. You can use it to access the instance's variables.
 2. If you're not drawing anything, consider setting the object's `visible` variable to false. It will save a few useless checks.
 3. Make sure to pass in a `name` variable in `var_struct` as well. This name will be logged in case the object errors.
 4. You are allowed to initialize or change these functions post-creation, but be wary!
@@ -42,14 +42,14 @@ It will also cause the name to get ignored, as the modloader expects that variab
 ```lua
 let inst = instance_create_depth(0, 0, 0, obj_functional_object, {
 	name : "my cool object",
-	on_create : fun {
+	on_create : fun(this) {
 		-- code can go here
-		-- making sure to use `self` for instance variables
-		self.a = 0
+		-- making sure to use the parameter `this` for instance variables
+		this.a = 0
 	},
-	on_step : fun {
+	on_step : fun(this) {
 		-- code can go here
-		self.a += 1
+		this.a += 1
 	},
 	-- not using any draw events
 	visible : false,
