@@ -1,19 +1,14 @@
-Mods include [Catspeak](https://github.com/katsaii/catspeak-lang) files. Catspeak, like GML, is a scripting language. 
+Forgery adds support for executing [Catspeak](https://github.com/katsaii/catspeak-lang) files. Catspeak, like GML, is a scripting language. 
 
 The modloader reads the Catspeak files that mods have, and executes them. If you know how to use GML, then Catspeak is very similar. 
 This page goes over implementation details specific to the modloader. For a language overview see this page: https://www.katsaii.com/catspeak-lang/3.3.0/lan-overview.html
 
-# Nearly everything is exposed to you
-Every single resource is exposed to you when running mods, except select functions.
-Here's a table with reasons as to why:
-|Functions|Reason|
-|-|-|
-|`keyboard_key_press`, `keyboard_key_release`|High malicious potential, as these press keys out of the game too|
-|`get_open_filename`, `get_save_filename`, `get_open_filename_ext`, `get_save_filename_ext`|These functions can bypass the save/load sandbox|
+## Everything is exposed to you
+Every single resource is exposed to you when running Catspeak code. It is usually meant to be locked down.
 
 ***Important!*** Global built-in variables, such as `room`, `async_load`, `view_camera`, etc. Can be obtained by adding `_get()` to the end of their name. So to get the current room, you'd call `room_get()` for example.
 
-# Executing your own code files
+## Executing your own code files
 The modloader provides you with several functions to execute any code files belonging to your mod.
 
 Let's say we have this file, at `(your mod's folder)/folder/code.meow`:
@@ -88,8 +83,8 @@ When you get a file using any of these functions, it is read and compiled in rea
 
 Additionally, you may set `compile_all_code_on_load` to `true` in your `mod.json`. This will cause all files to be read and compiled when the mod is loaded, so none of those functions will ever read from disk or compile. It will also prevent your mod from loading if any of your files fail to compile.
 
-# Registering functions globally
-If you have a function that you would like to be able to use from anywhere in your mod, there's `mod_register_function`:
+## Registering functions globally
+If you have a function that you would like to be able to use from anywhere in your Catspeak files, there's `mod_register_function`:
 
 ## `mod_register_function(name, function)`
 This function takes in the name you'd like the function to have, and the function. The function can have as many parameters as you'd like
