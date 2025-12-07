@@ -2,7 +2,7 @@
 
 - Getting Started
   - [Creating a new mod utilizing Forgery](https://github.com/skirlez/nubbys-forgery/wiki/Creating-a-new-mod-utilizing-Forgery)
-  - [Mod Structure and Loading](https://github.com/Skirlez/nubbys-forgery/wiki/Mod-Structure-and-Loading)
+  - [Forgery Loading Procedure](https://github.com/skirlez/nubbys-forgery/wiki/Forgery-Loading-Procedure)
   - [Catspeak and Code Execution](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution)
 - Registration
   - [Registering Items](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Items)
