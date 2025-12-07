@@ -4,11 +4,22 @@ You have to choose between creating a mod with a GameMaker project for defining 
 
 Also, if you do choose to use a GameMaker project, Forgery uses version 2024.13.1.242 of the runtime, and I recommend you do the same.
 
+## Setting up the testing profile
+
+1. Download the latest Forgery ZIP from https://github.com/skirlez/nubbys-forgery/releases/latest
+2. Unzip and copy the `forgery` folder to your mod's `base` folder
+
+3. Open `profile.json` for editing
+4. Change `mod_order` to include "forgery". Make sure it appears before your mod's ID (which should also be there).
+   (This field controls which mod has higher priority in the testing profile)
+
+Now, when you use `frida.py` as explained in the g3man wiki, Forgery will apply together with your own mod.
+
 ## Editing mod.json
 
-Once you have your mod ready, open `mod.json` in `base/mod` for editing.
+Open `mod.json` in `base/mod` for editing.
 
-Firstly, **add forgery as a dependency of your mod.**
+Firstly, **add Forgery as a dependency of your mod.**
 ```json
 "depends" : [
     {
@@ -33,15 +44,21 @@ Secondly, add Forgery's required custom fields:
 }
 ```
 
+`translations_path` is the path to the translations folder (TODO: documentation). <br>
+You can leave it empty (as `""`)
 
-(entrypoint) can be a **runtime entrypoint:**
+`compile_all_code_on_load` compiles all Catspeak code your mod provides when it is loaded. Set to either `true` or `false`.
+I would recommend `true` for development, as it'll error on startup if there's a problem with the code instead of erroring when it needs to execute.
+
+`entrypoint` can be a **runtime entrypoint:**
 ```gml
 "entrypoint" : { 
     "type" : "runtime",
     "path" : (path)
 },
 ```
-where (path) is a path to a `mod.gml` or `mod.meow` file that will be compiled an executed at runtime.
+where (path) is a path to a `mod.meow` file that will be compiled an executed at runtime. <br>
+(All paths are relative to the mod folder. So a path to a `mod.meow` right next to a `mod.json` would just be `"mod.meow"`.)
 
 (entrypoint) can also be a **compiled entrypoint**:
 
@@ -81,7 +98,7 @@ on_unload = fun {
 }
 ```
 
-In case you chose a **compiled entrypoint**, you should provide two functions like:
+In case you chose a **compiled entrypoint**, you should provide two functions like so, in any Script asset:
 ```gml
 function my_cool_mod_load() {
 	
@@ -90,7 +107,6 @@ function my_cool_mod_unload() {
 	
 }
 ```
-in a Script resource.
 
 ## What Next
 You can [call your own code](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution#executing-your-own-code-files), and register your mod's 
