@@ -4,7 +4,7 @@ You have to choose between creating a mod with a GameMaker project for defining 
 
 ## Editing mod.json
 
-Once you have your mod ready, open `mod.json` for editing.
+Once you have your mod ready, open `mod.json` in `base/mod` for editing.
 
 Firstly, **add forgery as a dependency of your mod.**
 ```json
