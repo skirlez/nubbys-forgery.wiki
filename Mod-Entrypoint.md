@@ -1,42 +1,44 @@
-Nubby's Forgery has a modular structure. The only two files you really need are `mod.json`, and a `*.meow`/`*.gml` file called the **entrypoint**, which is specified in `mod.json`.
 
-## `mod.json`
+Nubby's Forgery provides a standard entrypoint.
+to use it, Forgery expects a `"forgery"` field inside your `mod.json`'s `"custom"` field.
+
 ```gml
-{
-    "mod_id" : (string),
-    
-    "display_name" : (string),
-    
-    "description" : (string),
-    "credits" : (array of strings),
-    
-    // This is an arbitrary version string decided by you
-    "version" : (string),
-
-    // This is the target modloader version.
-    // The modloader will check this to prevent the case
-    // where an older version of the modloader tries to load a newer mod.
-    // if this number is higher than the modloader's version, it will refuse to load the mod.
-    "target_modloader_version" : (number),
-
-    // Path to the entrypoint code file. This will be the first thing your mod runs.
-    "entrypoint_path" : (string path),
-    
-    // Path to the languages folder
-    // These translations will be read from before the entrypoint file is executed
-    "translations_path" : (string path),
-    
-    // Should all code files be compiled when the mod is loaded?
-    // If true, the mod will only load if all of them compile without error
-    "compile_all_code_on_load" : (boolean)
+"custom" : {
+    "forgery" : {
+        "entrypoint" : (entrypoint),
+        "translations_path" : (path),
+        "compile_all_code_on_load" : (boolean)
+    }
 }
 ```
-For an example of a filled `mod.json`, see [the example mod](https://github.com/Skirlez/nubbys-forgery-example-mod).
+
+
+(entrypoint) can be a **runtime entrypoint:**
+```gml
+"entrypoint" : { 
+    "type" : "runtime",
+    "path" : (path)
+},
+```
+where (path) is a path to a `mod.gml` or `mod.meow` file that will be compiled an executed at runtime.
+
+(entrypoint) can also be a **compiled entrypoint**:
+
+```gml
+"entrypoint" : { 
+    "type" : "compiled",
+    "on_load" : (function name)
+    "on_unload" : (function name)
+},
+```
+In case your mod has a GameMaker project.
+For an example of a filled `mod.json`, see [the example mod](https://github.com/skirlez/nubbys-forgery-example-mod/blob/main/base/mod/mod.json).
+
 
 To avoid having everything in one file, you can execute more of your own files from the entrypoint. See this [page](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution).
 
 ## The loading process
-- Modloader reads mods folder and starts iterating through every mod.
+- Forgery reads mods folder and starts iterating through every mod.
 For every mod:
 1. `mod.json` is read
 2. Translations folder is read and loaded into the game
