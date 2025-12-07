@@ -79,16 +79,6 @@ For an example of a filled `mod.json`, see [the example mod](https://github.com/
 
 In case you chose to use a **runtime entrypoint**, your code file should look like this:
 
-(gml)
-```gml
-on_load = function() {
-  // code...
-}
-on_unload = function() {
-  // code...
-}
-```
-(Catspeak)
 ```lua
 on_load = fun {
 
