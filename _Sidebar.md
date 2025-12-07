@@ -1,6 +1,7 @@
 - [Home](https://github.com/Skirlez/nubbys-forgery/wiki/Home)
 
-- Mod structure
+- Getting Started
+  - [Creating a new mod utilizing Forgery](https://github.com/skirlez/nubbys-forgery/wiki/Creating-a-new-mod-utilizing-Forgery)
   - [Mod Structure and Loading](https://github.com/Skirlez/nubbys-forgery/wiki/Mod-Structure-and-Loading)
   - [Catspeak and Code Execution](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution)
 - Registration
