@@ -94,7 +94,7 @@ Runs every frame
 
 ## Example
 See the example mod's 
-[example_item.gml](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/example_item.gml) 
+[example_item.gml](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/example_item.gml) 
 for how it creates a struct, and 
-[items.gml](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/items/items.gml) 
+[items.gml](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/items.gml) 
 for how it registers the structs.
