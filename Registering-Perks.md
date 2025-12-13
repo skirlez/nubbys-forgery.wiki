@@ -51,4 +51,14 @@ perk.on_create - function
 -- Runs when the perk is triggered
 perk.on_trigger - function
 
+
+
+```
+
+Optional variables:
+```
+-- If this is set to true, Forgery won't insert some boilerplate code for your perk, 
+-- like checking if its disabled, calling `scr_PerkQueue()`,
+-- and so on. This variable is false if not set.
+manage_own_trigger - boolean
 ```
