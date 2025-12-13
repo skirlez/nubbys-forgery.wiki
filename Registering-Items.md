@@ -92,9 +92,13 @@ Runs when the round is initialized (before Nubby is launched)
 ### `on_step` - Function
 Runs every frame
 
+### `manage_own_trigger` - Boolean
+If this is set to true, Forgery won't insert some boilerplate code for your item, like checking if its disabled, calling `scr_ItemQueue()`,
+and so on. This variable is false if not set.
+
 ## Example
 See the example mod's 
-[example_item.gml](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/example_item.gml) 
+[example_item.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/example_item.meow) 
 for how it creates a struct, and 
-[items.gml](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/items.gml) 
+[items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/items.meow) 
 for how it registers the structs.
