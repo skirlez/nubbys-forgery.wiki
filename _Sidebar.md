@@ -20,6 +20,3 @@
   - [Adding your own variables to the autosave](https://github.com/Skirlez/nubbys-forgery/wiki/Adding-your-own-variables-to-the-autosave)
   - [The Functional Object](https://github.com/Skirlez/nubbys-forgery/wiki/The-Functional-Object)
   - [Managing your own global variables](https://github.com/Skirlez/nubbys-forgery/wiki/Managing-your-own-global-variables)
-- Building
-  - [Building Nubby's Forgery (Windows)](https://github.com/Skirlez/nubbys-forgery/wiki/Building-Nubby's-Forgery-(Windows))
-  - [Building Nubby's Forgery (Linux)](https://github.com/Skirlez/nubbys-forgery/wiki/Building-Nubby's-Forgery-(Linux))
