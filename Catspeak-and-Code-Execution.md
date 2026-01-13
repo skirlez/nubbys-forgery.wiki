@@ -1,7 +1,7 @@
 Forgery adds support for executing [Catspeak](https://github.com/katsaii/catspeak-lang) files. Catspeak, like GML, is a scripting language. 
 
-The modloader reads the Catspeak files that mods have, and executes them. If you know how to use GML, then Catspeak is very similar. 
-This page goes over implementation details specific to the modloader. For a language overview see this page: https://www.katsaii.com/catspeak-lang/3.3.0/lan-overview.html
+Forgery reads the Catspeak files that mods have, and executes them. If you know how to use GML, then Catspeak is very similar. 
+This page goes over implementation details specific to Forgery. For a language overview see this page: https://www.katsaii.com/catspeak-lang/3.3.0/lan-overview.html
 
 ## Everything is exposed to you
 Every single resource is exposed to you when running Catspeak code. It is usually meant to be locked down.
@@ -9,7 +9,7 @@ Every single resource is exposed to you when running Catspeak code. It is usuall
 ***Important!*** Global built-in variables, such as `room`, `async_load`, `view_camera`, etc. Can be obtained by adding `_get()` to the end of their name. So to get the current room, you'd call `room_get()` for example.
 
 ## Executing your own code files
-The modloader provides you with several functions to execute any code files belonging to your mod.
+Forgery provides you with several functions to execute any code files belonging to your mod.
 
 Let's say we have this file, at `(your mod's folder)/folder/code.meow`:
 ```lua
@@ -103,4 +103,4 @@ mod_register_function("any", fun(obj) {
 })
 ```
 
-After this is executed, you can call `any(obj)` anywhere in the mod.
+After this is executed, you can call `any(obj)` anywhere in your mod's Catspeak files. They aren't visible to other mods, so don't worry about name conflicts.
