@@ -18,7 +18,7 @@ The Game Event on which the item triggers.
 For a list, see here https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events
 
 ### `alt_game_event` - String
-Alternate Game Event for mutant tony
+Alternate Game Event for Mutant Tony
 
 ### `level` - Number
 1 - Normal item
@@ -70,12 +70,6 @@ Rare, Ultra-Rare - 10
 ### `upgrade_item_id` - String
 Upgrade's item ID
 
-### `odds_weight_early`, `odds_weight_mid`, `odds_weight_end` - Number
-
-Odds that affect the item's chance of appearing in early, mid, and endgame.
-5, 5, 5 is the default. Vanilla values never go above 5 in these variables,
-but increasing them beyond that does work.
-
 ### `on_create` - Function
 Runs when the item is created.
 
@@ -95,6 +89,15 @@ Runs every frame
 ### `manage_own_trigger` - Boolean
 If this is set to true, Forgery won't insert some boilerplate code for your item, like checking if its disabled, calling `scr_ItemQueue()`,
 and so on. This variable is false if not set.
+
+### `odds_weight_early`, `odds_weight_mid`, `odds_weight_end` - Number
+
+Odds that affect the item's chance of appearing in early, mid, and endgame.
+5, 5, 5 is the default. Vanilla values never go above 5 in these variables,
+but increasing them beyond that does work.
+
+### `food` - Boolean
+This should be set to true for food items, (alongside with `game_event` being set to "Eat", and `alt_game_event` to "Empty").
 
 ## Example
 See the example mod's 
