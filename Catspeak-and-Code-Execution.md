@@ -103,4 +103,6 @@ mod_register_function("any", fun(obj) {
 })
 ```
 
-After this is executed, you can call `any(obj)` anywhere in your mod's Catspeak files. They aren't visible to other mods, so don't worry about name conflicts.
+After this is executed, you can call `any(obj)` anywhere in your mod's Catspeak files.
+
+Functions registered using this function are not visible to other mods, so don't worry about name conflicts.
