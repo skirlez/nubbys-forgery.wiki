@@ -36,7 +36,7 @@ inst.on_create = fun {
 inst.name = "my cool object"
 ```
 Will cause `on_create` to not get executed, because the Create event already happens by the time you set it.
-It will also cause the name to get ignored, as the modloader expects that variable to be initialized when Create is ran.
+It will also cause the name to get ignored, as Forgery expects that variable to be initialized when Create is ran.
 
 ## Example use
 ```lua
