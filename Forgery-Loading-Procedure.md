@@ -4,7 +4,7 @@ For every mod:
 
 1. `mod.json` is read
 2. `custom.forgery.translations_path` is read and loaded into the game (if it exists)
-3. `custom.forgery.entrypoint` is read, and the function provided in `on_load` / the `on_load` function from the file provided is called
+3. `custom.forgery.entrypoint.on_load` is called / the `on_load` function from `custom.forgery.entrypoint.path` is called
 (You then register your items, perks, supervisors, and so on)
 
 4. If no errors occurred, the mod is now loaded
@@ -34,6 +34,6 @@ In an **arbitrary and unknown order:**
 There is no manual "de-indexing" process, as the objects holding these arrays gets destroyed once you abandon/win a game, and in fact only starts existing when you start a game.
 
 ## Mod unloading
-1. Entrypoint code file's `on_unload` function is called
+1. `custom.forgery.entrypoint.on_unload` is called / `custom.forgery.entrypoint.path`'s `on_unload` function is called
 2. All resources belonging to the mod are cleaned up
 3. The mod is no longer loaded
