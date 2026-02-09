@@ -3,8 +3,8 @@ Forgery reads the mods folder and starts iterating through every mod.
 For every mod:
 
 1. `mod.json` is read
-2. custom.forgery.translations_path is read and loaded into the game (if it exists)
-3. custom.forgery.entrypoint and `on_load` is called
+2. `custom.forgery.translations_path` is read and loaded into the game (if it exists)
+3. `custom.forgery.entrypoint` and `on_load` is called
 (You then register your items, perks, supervisors, and so on)
 
 4. If no errors occurred, the mod is now loaded
