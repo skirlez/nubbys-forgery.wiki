@@ -13,7 +13,7 @@ This registry connects resources to **string ids**. For example, it may hold a c
 ## `global.index_registry`
 This registry connects resources to Nubby **indices**. For example, it may hold a connection between a perk struct and index `34`.
 
-(See more on indices: [Gameplay Loading/Indexing](https://github.com/Skirlez/nubbys-forgery/wiki/Mod-Structure-and-Loading#gameplay-loadingindexing))
+(See more on indices: [Gameplay loading/Indexing](https://github.com/skirlez/nubbys-forgery/wiki/Forgery-Loading-Procedure#gameplay-loadingindexing))
 
 Due to the nature of Nubby's Indices (the objects that hold the arrays the indices are for don't exist outside of gameplay), this registry will either be empty outside of gameplay or filled with an older run's data.
 
