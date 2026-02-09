@@ -1,8 +1,11 @@
-To create a new mod utilizing Forgery, you should create a g3man mod. https://github.com/skirlez/g3man/wiki/Creating-a-new-mod
+To create a new mod utilizing Forgery, you should create a g3man mod. 
 
 You have to choose between creating a mod with a GameMaker project for defining new assets, and a mod without one. Forgery provides a lot of functionality for adding new assets without a GameMaker project, but if you've worked with GameMaker before then it could be a very convenient option.
 
-Also, if you do choose to use a GameMaker project, Forgery uses version 2024.13.1.242 of the runtime, and I recommend you do the same.
+If you do choose to use a GameMaker project, Forgery uses version 2024.13.1.242 of the runtime, and I recommend you do the same.
+
+See this page on g3man's own wiki: https://github.com/skirlez/g3man/wiki/Creating-a-new-mod
+
 
 ## Setting up the testing profile
 
