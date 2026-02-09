@@ -17,6 +17,8 @@ For example, the Pants item takes index 0. In the array responding to item descr
 
 So, when Forgery indexes some resource, it means those arrays are resized to fit a new index, and all the arrays are filled with the resource's data at that new index. Thus, your resource gets integrated into some base game system.
 
+Modded resources get indexed right after all vanilla resources of that type are indexed. So the following section explains exactly when each resource type gets indexed.
+
 You reach the supervisor screen ->
 
 - Supervisors are indexed (only data relevant to the selection screen, such as the preview sprite, cost, etc...)
