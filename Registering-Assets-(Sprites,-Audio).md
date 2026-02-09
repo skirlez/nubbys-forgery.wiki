@@ -1,4 +1,7 @@
-The modloader provides several functions for registering assets.
+Forgery provides several functions for registering assets in case you don't want your mod to have a GameMaker project. 
+
+The idea is that you first load your assets at runtime using relevant built-in GameMaker functionality, and then register those assets with forgery, which will provide you a convenient way to reobtain those assets with an identifier, and will also unload said assets for you if your mod gets unloaded.
+
 
 ## `mod_get_path(path, [warn = true])`
 
