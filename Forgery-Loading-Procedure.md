@@ -4,7 +4,7 @@ For every mod:
 
 1. `mod.json` is read
 2. `custom.forgery.translations_path` is read and loaded into the game (if it exists)
-3. `custom.forgery.entrypoint` and `on_load` is called
+3. `custom.forgery.entrypoint` is read, and the function provided in `on_load` / the `on_load` function from the file provided is called
 (You then register your items, perks, supervisors, and so on)
 
 4. If no errors occurred, the mod is now loaded
