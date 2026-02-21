@@ -13,7 +13,8 @@
 - Game Events
   - [Game Events](https://github.com/Skirlez/nubbys-forgery/wiki/Game-Events)
   - [List of Game Events](https://github.com/Skirlez/nubbys-forgery/wiki/List-of-Game-Events)
-- Misc
+- Other
+  - [Translations](https://github.com/skirlez/nubbys-forgery/wiki/Translations)
   - [Logging](https://github.com/Skirlez/nubbys-forgery/wiki/Logging)
   - [Very Important Hotkeys !!!](https://github.com/Skirlez/nubbys-forgery/wiki/Very-Important-Hotkeys-!!!)
   - [Running Things a Few Frames Later](https://github.com/Skirlez/nubbys-forgery/wiki/Running-Things-a-Few-Frames-Later)
