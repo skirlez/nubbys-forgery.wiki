@@ -56,8 +56,6 @@ Which pool this item will show up in
 
 3 - Café Nubby
 
-Do not set it to 3.
-
 ### `offset_price` - Number
 Price added to the item's base rarity price (can be negative)
 Base rarity prices:
