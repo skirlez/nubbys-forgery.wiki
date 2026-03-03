@@ -97,6 +97,9 @@ but increasing them beyond that does work.
 ### `food` - Boolean
 This should be set to true for food items, (alongside with `game_event` being set to "Eat", and `alt_game_event` to "Empty").
 
+### `food_crumb_colors` - Array
+Which colors should the game use for food crumbs, if the item is a food item.
+
 ## Example
 See the example mod's 
 [example_item.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/example_item.meow) 
