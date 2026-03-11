@@ -28,6 +28,7 @@ Below is a table for each language the game supports, and the filename you need 
 |-|-|
 |English|`en.csv`|
 |Brazilian Portuguese|`pt-BR.csv`|
+|Danish|`da.csv`|
 
 Of course, you don't have to support every language. If you don't support a language, or if you only partially support a language, Forgery will bring any missing keys from the English translation file.
 
