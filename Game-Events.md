@@ -5,14 +5,14 @@ Nubby's Number Factory has a Game Events system. This system is notably used for
 ## `scr_GameEv(name)`
 This **base game function** triggers a Game Event.
 
-## `subscribe_to_game_event(name, callback)`
+## `forgery.subscribe_to_game_event(name, callback)`
 Subscribes to a Game Event. You provide a callback function, and it will be ran when the Game Event is triggered.
 
 When a mod is unloaded, its callbacks will be removed automatically.
 
-Example usage:
+Example usage (Catspeak):
 ```lua
-subscribe_to_game_event("5Popped", fun {
+forgery.subscribe_to_game_event("5Popped", fun {
 -- Ran when "5Popped" is triggered
 })
 ```
@@ -27,6 +27,6 @@ Let's say we want to define a Game Event called `"ThingHappens"`, and we want on
 
 All you'd have to do is set `game_event` to `"ThingHappens"` in the item's struct, and call `scr_GameEv("ThingHappens")` when you want your event to trigger.
 
-Additionally, you can subscribe to the event with `subscribe_to_game_event("ThingHappens", fun { })`.
+Additionally, you can subscribe to the event with `forgery.subscribe_to_game_event("ThingHappens", fun { })`.
 There is no need to explicitly create/register new Game Events.
 
