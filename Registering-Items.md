@@ -1,4 +1,4 @@
-## `mod_register_item(item_struct, item_id)`
+## `register_item(item_struct, item_id)`
 
 Registers this item struct and gives it the ID `"{mod_id}:{item_id}"`.
 Item structs MUST have all the variables in the next section. If any are missing, it will not get registered.
