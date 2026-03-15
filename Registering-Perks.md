@@ -1,4 +1,4 @@
-## `register_perk(perk_struct, perk_id)`
+## `forgery.register_perk(perk_struct, perk_id)`
 
 Registers this perk struct and gives it the ID `"{mod_id}:{perk_id}"`.
 Perk structs MUST have these variables:
