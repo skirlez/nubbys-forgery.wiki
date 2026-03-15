@@ -7,9 +7,9 @@ If you do choose to use a GameMaker project, Forgery uses version 2024.13.1.242 
 See this page on g3man's own wiki: https://github.com/skirlez/g3man/wiki/Creating-a-new-mod
 
 ## Setting up Forgery as a dependency
-After `frida-project-config.jsonc` is created, you can add `github-tag:skirlez/nubbys-forgery` to `dependencies to add it as a dependency.
+After `frida-project-config.jsonc` is created, you can add `github-tag:skirlez/nubbys-forgery` to its `dependencies` field to add it as a dependency.
 
-Additionally, edit `mod_order` to include "forgery" in the list first, like: <br>
+Additionally, edit `mod_order` to include "forgery" in the list first, like so: <br>
 `"mod_order" : ["forgery", "your_mod_id"]`
 
 Then, run `frida.py fetch` to fetch dependencies.
