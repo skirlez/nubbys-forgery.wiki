@@ -6,40 +6,42 @@ If you do choose to use a GameMaker project, Forgery uses version 2024.13.1.242 
 
 See this page on g3man's own wiki: https://github.com/skirlez/g3man/wiki/Creating-a-new-mod
 
+## Setting up Forgery as a dependency
+After `frida-project-config.jsonc` is created, you can add `github-tag:skirlez/nubbys-forgery` to `dependencies to add it as a dependency.
 
-## Setting up the testing profile
+Additionally, edit `mod_order` to include "forgery" in the list first, like: <br>
+`"mod_order" : ["forgery", "your_mod_id"]`
 
-1. Download the latest Forgery ZIP from https://github.com/skirlez/nubbys-forgery/releases/latest
-2. Unzip and copy the `forgery` folder to your mod's `base` folder
+Then, run `frida.py fetch` to fetch dependencies.
 
-3. Open `profile.json` for editing
-4. Change `mod_order` to include "forgery". Make sure it appears before your mod's ID (which should also be there).
-   (This field controls which mod has higher priority in the testing profile)
-
-Now, when you use `frida.py` as explained in the g3man wiki, Forgery will apply together with your own mod.
+Now, when you use Frida, Forgery will build and apply together with your own mod.
 
 ## Editing mod.json
 
 Open `mod.json` in `base/mod` for editing.
 
-Firstly, **add Forgery as a dependency of your mod.**
+You need to tell g3man that your mod wants g3man in order to run.
+You can do that by editing the "imports" field, like so:
 ```json
-"depends" : [
-    {
-        "mod_id" : "forgery",
-        "versions" : ["1.0"],
-        "order" : "before_us"
+"imports": [
+  {
+    "name" : "forgery_7",
+    "contingency_type" : "suggest",
+    "contingency": {
+      "name" : "Nubby's Forgery",
+      "link" : "https://github.com/skirlez/nubbys-forgery/releases/tag/BETA-V7"
     }
+  }
 ],
 ```
+This will show an error in g3man if a user tries to apply your mod without Forgery.
 
-This will show an error in g3man if a user tries to apply your mod without forgery.
 Secondly, add Forgery's required custom fields:
-
 (if `"custom"` isn't a field, add it)
 ```gml
 "custom" : {
     "forgery" : {
+        "entrypoint_type" : (string),
         "entrypoint" : (entrypoint),
         "translations_path" : (path),
         "compile_all_code_on_load" : (boolean)
@@ -47,36 +49,37 @@ Secondly, add Forgery's required custom fields:
 }
 ```
 
-`translations_path` is the path to the translations folder (TODO: documentation). <br>
-You can leave it empty (as `""`)
+`translations_path` is the path to the translations folder (See [page](https://github.com/skirlez/nubbys-forgery/wiki/Translations)). <br>
+You can leave it empty (as `""`) if you don't have or want one.
 
 `compile_all_code_on_load` compiles all Catspeak code your mod provides when it is loaded. Set to either `true` or `false`.
 I would recommend `true` for development, as it'll error on startup if there's a problem with the code instead of erroring when it needs to execute.
 
-`entrypoint` can be a **runtime entrypoint:**
-```gml
+`entrypoint_type` defines how your mod starts executing code.
+
+
+It can be set to "runtime":
+```json
+"entrypoint_type" : "runtime"
 "entrypoint" : { 
-    "type" : "runtime",
     "path" : (path)
 },
 ```
-where (path) is a path to a `mod.meow` file that will be compiled an executed at runtime. <br>
+where (path) is a path to a `mod.meow` Catspeak file that will be compiled an executed at runtime. <br>
 (All paths are relative to the mod folder. So a path to a `mod.meow` right next to a `mod.json` would just be `"mod.meow"`.)
 
-(entrypoint) can also be a **compiled entrypoint**:
-
-```gml
+`entrypoint_type` can also be set to "compiled":
+```json
+"entrypoint_type" : "compiled"
 "entrypoint" : { 
-    "type" : "compiled",
     "on_load" : (function name)
     "on_unload" : (function name)
 },
 ```
-In case your mod has a GameMaker project and you want the entrypoint to be there. <br>
+In case your mod has a GameMaker project and you want the entrypoint to be some function from the project. <br>
 (You can still have a runtime entrypoint with a mod that has a GameMaker project)
 
-
-For an example of a filled `mod.json`, see [the example mod](https://github.com/skirlez/nubbys-forgery-example-mod/blob/main/base/mod/mod.json).
+For an example of a filled `mod.json`, see [the example mod](https://github.com/skirlez/nubbys-forgery-example-mod/blob/main/base/example_mod/mod.json).
 
 ## The entrypoint code file
 
