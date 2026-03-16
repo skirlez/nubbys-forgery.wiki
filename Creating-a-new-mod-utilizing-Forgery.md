@@ -64,7 +64,7 @@ I would recommend `true` for development, as it'll error on startup if there's a
 
 
 It can be set to "runtime":
-```json
+```gml
 "entrypoint_type" : "runtime"
 "entrypoint" : { 
     "path" : (path)
@@ -74,7 +74,7 @@ where (path) is a path to a `mod.meow` Catspeak file that will be compiled an ex
 (All paths are relative to the mod folder. So a path to a `mod.meow` right next to a `mod.json` would just be `"mod.meow"`.)
 
 `entrypoint_type` can also be set to "compiled":
-```json
+```gml
 "entrypoint_type" : "compiled"
 "entrypoint" : { 
     "on_load" : (function name)
