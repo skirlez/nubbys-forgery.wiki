@@ -23,7 +23,7 @@ Now, when you use Frida, Forgery will build and apply together with your own mod
 
 ## Editing mod.json
 
-Open `mod.json` in `base/mod` for editing.
+Open `mod.json` in `base/(your mod's ID)` for editing.
 
 You need to tell g3man that your mod wants g3man in order to run.
 You can do that by editing the "imports" field, like so:
