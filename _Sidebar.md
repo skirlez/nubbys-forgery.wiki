@@ -22,4 +22,3 @@
   - [Running Things a Few Frames Later](https://github.com/Skirlez/nubbys-forgery/wiki/Running-Things-a-Few-Frames-Later)
   - [Adding your own variables to the autosave](https://github.com/Skirlez/nubbys-forgery/wiki/Adding-your-own-variables-to-the-autosave)
   - [The Functional Object](https://github.com/Skirlez/nubbys-forgery/wiki/The-Functional-Object)
-  - [Managing your own global variables](https://github.com/Skirlez/nubbys-forgery/wiki/Managing-your-own-global-variables)
