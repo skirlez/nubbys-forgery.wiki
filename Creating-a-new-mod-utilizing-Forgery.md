@@ -8,8 +8,8 @@ See this page on g3man's own wiki: https://github.com/skirlez/g3man/wiki/Creatin
 
 You can also just start from and edit the example Forgery mods.
 
-2nd Example Mod (Has GameMaker Project) https://github.com/skirlez/nubbys-forgery-example-mod-2
-1st Example Mod (No GameMaker Project) https://github.com/skirlez/nubbys-forgery-example-mod
+- 2nd Example Mod (Has GameMaker Project) https://github.com/skirlez/nubbys-forgery-example-mod-2
+- 1st Example Mod (No GameMaker Project) https://github.com/skirlez/nubbys-forgery-example-mod
 
 ## Setting up Forgery as a dependency
 After `frida-project-config.jsonc` is created, you can add `github-tag:skirlez/nubbys-forgery` to its `dependencies` field to add it as a dependency.
