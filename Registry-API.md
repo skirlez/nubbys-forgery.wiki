@@ -29,8 +29,8 @@ Gets the left of a registry by supplying the right.
 Example usage: Get a string ID or index of an item by supplying its item struct:
 ```lua
 let item = ...
-let string_id = forgery.registry_get_left(global.registry, mod_resource_item, item_struct)
-let index = forgery.registry_get_left(global.index_registry, mod_resource_item, item_struct)
+let string_id = forgery.registry_get_left(global.registry, forgery.resources.item, item_struct)
+let index = forgery.registry_get_left(global.index_registry, forgery.resources.item, item_struct)
 ```
 
 ## `forgery.registry_get_right(registry, type, left)`
@@ -38,7 +38,7 @@ Gets the right of a registry by supplying the left.
 
 Example usage (Catspeak): Get a perk struct by supplying a string ID:
 ```lua
-let perk = forgery.registry_get_right(global.registry, mod_resource_perk, "my_cool_mod:my_cool_perk")
+let perk = forgery.registry_get_right(global.registry, forgery.resources.perk, "my_cool_mod:my_cool_perk")
 ```
 
 ## `forgery.registries_exchange(from, to, type, left)`
@@ -46,5 +46,5 @@ Gets the left of one registry by supplying the left of another.
 
 Example usage (Catspeak): Get an item index by supplying an item ID:
 ```lua
-let index = forgery.registries_exchange(global.registry, global.index_registry, mod_resource_item, "my_cool_mod:my_cool_item")
+let index = forgery.registries_exchange(global.registry, global.index_registry, forgery.resources.item, "my_cool_mod:my_cool_item")
 ```
