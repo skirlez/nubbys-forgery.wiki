@@ -1,7 +1,7 @@
 ## `forgery.register_challenge(challenge_struct, challenge_id)`
 Registers this challenge struct and gives it the ID `"{mod_id}:{challenge_id}"`. Challenge structs MUST have all the variables in the next section. If any are missing, it will not get registered.
 
-# Supervisor Struct
+# Challenge Struct
 ### `display_name` - String
 The translation key of the challenge's name.
 
