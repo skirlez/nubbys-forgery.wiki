@@ -23,3 +23,4 @@
   - [Running Things a Few Frames Later](https://github.com/Skirlez/nubbys-forgery/wiki/Running-Things-a-Few-Frames-Later)
   - [Adding your own variables to the autosave](https://github.com/Skirlez/nubbys-forgery/wiki/Adding-your-own-variables-to-the-autosave)
   - [The Functional Object](https://github.com/Skirlez/nubbys-forgery/wiki/The-Functional-Object)
+  - [Hidden Parameter](https://github.com/skirlez/nubbys-forgery/wiki/Hidden-Parameter)
