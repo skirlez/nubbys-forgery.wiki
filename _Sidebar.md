@@ -10,6 +10,7 @@
   - [Registering Items](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Items)
   - [Registering Perks](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Perks)
   - [Registering Supervisors](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Supervisors)
+  - [Registering Challenges](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Challenges)
   - [Registry API](https://github.com/Skirlez/nubbys-forgery/wiki/Registry-API)
   - [Registering Assets (Sprites, Audio)](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Assets-(Sprites,-Audio))
 - Game Events
