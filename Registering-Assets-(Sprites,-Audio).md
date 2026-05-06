@@ -6,7 +6,7 @@ The idea is that you first load your assets at runtime using relevant built-in G
 ## `forgery.get_path(path, [warn = true])`
 
 This function allows you to transform a **relative path** `path` starting from your mod's root directory
-(For example: `"sprites/sprite.png"`) into the path relative to the game folder itself. Some GameMaker functions want this path, and they will not understand the relative path.
+(For example: `"sprites/sprite.png"`) into the path relative to the game folder itself. GameMaker functions want this path, and they will not understand the mod relative path.
 
 `warn` decides whether or not Forgery should check and warn if the file you're trying to get the path of really exists.
 By default it gets passed in as `true`.
