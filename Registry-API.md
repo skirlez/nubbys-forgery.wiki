@@ -20,7 +20,7 @@ Due to the nature of Nubby's Indices (the objects that hold the arrays the indic
 # Resource types
 The following constants are exposed through the Forgery API object:
 
-`forgery.resources.item`, `forgery.resources.perk`, `forgery.resources.supervisor`
+`forgery.resources.item`, `forgery.resources.perk`, `forgery.resources.supervisor`, `forgery.resources.challenge`
 
 # Functions
 ## `forgery.registry_get_left(registry, type, right)`
