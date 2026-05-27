@@ -65,7 +65,7 @@ Common - 5
 Rare, Ultra-Rare - 10
 
 
-### `upgrade_item_id` - String
+### `pair_id` - String
 Upgrade's item ID
 
 ### `on_create` - Function
