@@ -101,8 +101,6 @@ This should be set to true for food items, (alongside with `game_event` being se
 Which colors should the game use for food crumbs, if the item is a food item.
 
 ## Example
-See the example mod's 
-[example_item.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/example_item.meow) 
-for how it creates a struct, and 
-[items.meow](https://github.com/Skirlez/nubbys-forgery-example-mod/blob/main/base/mod/items/items.meow) 
-for how it registers the structs.
+See the second example mod's
+[em2_items.gml](https://github.com/skirlez/g3man-examples/blob/main/nubbys-forgery-example-mod-2/scripts/em2_items/em2_items.gml) 
+to see one way you can create two item structs and register them.
