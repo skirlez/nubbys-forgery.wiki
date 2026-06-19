@@ -6,13 +6,16 @@ If you do choose to use a GameMaker project, Forgery uses version 2024.13.1.242 
 
 See this page on g3man's own wiki: https://github.com/skirlez/g3man/wiki/Creating-a-new-mod
 
-You can also just start from and edit the example Forgery mods.
-
-- 2nd Example Mod (Has GameMaker Project) https://github.com/skirlez/nubbys-forgery-example-mod-2
-- 1st Example Mod (No GameMaker Project) https://github.com/skirlez/nubbys-forgery-example-mod
+You can also just start from and edit the example Forgery mods, both found here: https://github.com/skirlez/g3man-examples
 
 ## Setting up Forgery as a dependency
-After `frida-project-config.jsonc` is created, you can add `github-tag:skirlez/nubbys-forgery` to its `dependencies` field to add it as a dependency.
+After `frida-project-config.jsonc` is created, you can add a block like this to it:
+```json
+"fetch": {
+	"dependencies": ["github:skirlez/nubbys-forgery"],
+},
+```
+to add Forgery as a dependency.
 
 Additionally, edit `mod_order` to include "forgery" in the list first, like so: <br>
 `"mod_order" : ["forgery", "your_mod_id"]`
@@ -84,7 +87,7 @@ where (path) is a path to a `mod.meow` Catspeak file that will be compiled an ex
 In case your mod has a GameMaker project and you want the entrypoint to be some function from the project. <br>
 (You can still have a runtime entrypoint with a mod that has a GameMaker project)
 
-For an example of a filled `mod.json`, see [the example mod](https://github.com/skirlez/nubbys-forgery-example-mod/blob/main/base/example_mod/mod.json).
+For an example of a filled `mod.json`, see one of [the example mods](https://github.com/skirlez/g3man-examples/blob/main/nubbys-forgery-example-mod-2/g3man/base/example_mod_2/mod.json).
 
 ## The entrypoint code file
 
