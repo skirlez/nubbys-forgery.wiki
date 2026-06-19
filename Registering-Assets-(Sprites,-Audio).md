@@ -1,5 +1,7 @@
 Forgery provides several functions for registering assets in case you don't want your mod to have a GameMaker project. 
 
+(These aren't of much use if you do have a GameMaker project, as you can just add assets directly...)
+
 The idea is that you first load your assets at runtime using relevant built-in GameMaker functionality, and then register those assets with forgery, which will provide you a convenient way to reobtain those assets with an identifier, and will also unload said assets for you if your mod gets unloaded.
 
 
