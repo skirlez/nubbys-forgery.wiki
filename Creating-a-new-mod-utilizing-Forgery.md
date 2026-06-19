@@ -113,13 +113,14 @@ function my_cool_mod_unload() {
 ```
 
 ## What Next
-You can [call your own code](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution#executing-your-own-code-files), and register your mod's 
+You can use the Forgery API
 [items](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Items)
 / [perks](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Perks)
 / [supervisors](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Supervisors)
 / [challenges](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Challenges)
-from those functions.
+to register new content.
 
+If using Catspeak, you can also [call your own code](https://github.com/Skirlez/nubbys-forgery/wiki/Catspeak-and-Code-Execution#executing-your-own-code-files) to organize your code into different files.
 
 
 
