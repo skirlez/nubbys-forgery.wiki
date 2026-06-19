@@ -1,6 +1,6 @@
 All Forgery functions that need to know what the executing mod is (e.g. `forgery.register_item`, `forgery.mod_log`) do so via an optional parameter called `wod`, which is automatically set to `global.cmod`.
 
-The true signature of `forgery.register_item` is:
+For example: The TRUE signature of `forgery.register_item` is:
 
 ```gml
 forgery.register_item(item_struct, item_id, [wod])
