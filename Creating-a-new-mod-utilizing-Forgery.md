@@ -117,6 +117,7 @@ You can [call your own code](https://github.com/Skirlez/nubbys-forgery/wiki/Cats
 [items](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Items)
 / [perks](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Perks)
 / [supervisors](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Supervisors)
+/ [challenges](https://github.com/Skirlez/nubbys-forgery/wiki/Registering-Challenges)
 from those functions.
 
 
