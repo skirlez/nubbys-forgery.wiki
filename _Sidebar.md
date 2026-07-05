@@ -20,6 +20,7 @@
   - [Translations](https://github.com/skirlez/nubbys-forgery/wiki/Translations)
   - [Logging](https://github.com/Skirlez/nubbys-forgery/wiki/Logging)
   - [Very Important Hotkeys !!!](https://github.com/Skirlez/nubbys-forgery/wiki/Very-Important-Hotkeys-!!!)
+  - [Tags](https://github.com/skirlez/nubbys-forgery/wiki/Tags)
   - [Running Things a Few Frames Later](https://github.com/Skirlez/nubbys-forgery/wiki/Running-Things-a-Few-Frames-Later)
   - [Adding your own variables to the autosave](https://github.com/Skirlez/nubbys-forgery/wiki/Adding-your-own-variables-to-the-autosave)
   - [The Functional Object](https://github.com/Skirlez/nubbys-forgery/wiki/The-Functional-Object)
